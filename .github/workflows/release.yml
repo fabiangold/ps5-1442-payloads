@@ -1,0 +1,43 @@
+name: Rebuild 14.42 payloads from upstream
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download upstream mirror index
+        run: curl -fL -o payloads_v2.json https://itsplk.github.io/ps5-payloads-mirror/payloads_v2.json
+
+      - name: Download and patch all 10 supported payloads
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess, urllib.request
+          items = json.load(open('payloads_v2.json'))['payloads']
+          wanted = json.load(open('payloads.json'))['payloads']
+          by_file = {p['filename']: p for p in wanted}
+          out = pathlib.Path('payloads'); out.mkdir(exist_ok=True)
+          for it in items:
+              if it['filename'] not in by_file:
+                  continue
+              raw = urllib.request.urlopen(it['url'], timeout=120).read()
+              assert hashlib.sha256(raw).hexdigest() == it['checksum'], it['name']
+              src = pathlib.Path('upstream') / it['filename']
+              src.parent.mkdir(exist_ok=True); src.write_bytes(raw)
+              subprocess.run(['python3', 'tools/patch-1442.py', str(src), str(out / it['filename'])], check=True)
+          PY
+          (cd payloads && sha256sum *.elf > SHA256SUMS)
+          bash tools/verify.sh
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "${GITHUB_REF_NAME}" --generate-notes payloads/*.elf payloads/SHA256SUMS payloads.json tools/patch-1442.py tools/verify.sh
