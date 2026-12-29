@@ -12,10 +12,14 @@ fi
 
 python3 - <<'PY'
 import glob, os, sys
-sig = bytes.fromhex('4181fe00004214')  # cmpl $0x14420000, %r14d
+sigs = [
+    bytes.fromhex('4181fe00004214'),  # cmpl $0x14420000, %r14d  (CRT-patched payloads)
+    bytes.fromhex('81fb00004214'),    # cmpl $0x14420000, %ebx   (native 14.42 builds, e.g. ps5-db-restore)
+]
 files = sorted(f for f in glob.glob('*.elf') if os.path.isfile(f))
 if not files:
     sys.exit('No .elf files found in payloads/')
+keep = max(len(s) for s in sigs) - 1
 for f in files:
     found = False
     with open(f, 'rb') as fh:
@@ -24,10 +28,11 @@ for f in files:
             chunk = fh.read(4 * 1024 * 1024)
             if not chunk:
                 break
-            if sig in tail + chunk:
+            window = tail + chunk
+            if any(sig in window for sig in sigs):
                 found = True
                 break
-            tail = chunk[-len(sig) + 1:]
+            tail = window[-keep:]
     if not found:
         sys.exit(f'FAIL: no 14.42 CRT signature in {f}')
     print(f'OK: 14.42 CRT signature present in {f}')

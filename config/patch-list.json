@@ -366,6 +366,20 @@
     "upstream_downloads": 37728
   },
   {
+    "key": "ps5-db-restore",
+    "name": "ps5-db-restore",
+    "version": "v0.1.0",
+    "filename": "ps5-db-restore_v0.1.0.elf",
+    "url": "https://github.com/Maleficent-Fee-6131/ps5-db-restore/releases/download/v0.1.0/ps5_db_restore.elf",
+    "upstream_checksum": "448d4ec186dc3d735908a2cc98553ed8d827032f7e191064da4e3a2c5f912534",
+    "patched_checksum": "448d4ec186dc3d735908a2cc98553ed8d827032f7e191064da4e3a2c5f912534",
+    "source": "Maleficent-Fee-6131/ps5-db-restore",
+    "description": "Restores missing app.db/appinfo.db entries after a database rebuild: fPKG games on M.2 (/mnt/ext1/user/app/<TITLE>/app.pkg), folder games and exFAT images - metadata extraction, correct M.2-package or folder DB rows, backups, transactions. Docs & source: https://github.com/Maleficent-Fee-6131/ps5-db-restore",
+    "category": "System & Jailbreak",
+    "blocks": 0,
+    "upstream_downloads": 0
+  },
+  {
     "key": "ps5-dualsense-deadzone",
     "name": "ps5-dualsense-deadzone",
     "version": "v0.1",

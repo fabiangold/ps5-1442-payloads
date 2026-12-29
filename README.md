@@ -10,6 +10,8 @@
 
 **46 patched homebrew payloads + 56 already 14.42-ready + 102 confirmed ELFs — no more `SIGILL` on firmware 14.42.**
 
+**Bundled third-party payload:** [`ps5-db-restore` v0.1.0](https://github.com/Maleficent-Fee-6131/ps5-db-restore) by [Maleficent-Fee-6131](https://github.com/Maleficent-Fee-6131) - restores `app.db` / `appinfo.db` game entries after a database rebuild (M.2 fPKGs, folder games, exFAT images). Built natively for 14.42 (not a CRT patch).
+
 ![Animated boot flow: SIGILL before / main() after](assets/boot-flow.gif)
 
 </div>
@@ -21,6 +23,7 @@
 | Metric | Value |
 |---|---:|
 | Patched payloads in this repo | **46** |
+| Bundled third-party payload | **[ps5-db-restore](https://github.com/Maleficent-Fee-6131/ps5-db-restore) v0.1.0** (native 14.42 build, not a CRT patch) |
 | Already 14.42-capable upstream ELFs documented | **56** |
 | Total confirmed 14.42-compatible ELFs | **102** (+ Orbit Store / TV app / PS5 Library in [orbit-14.xx](https://github.com/fabiangold/orbit-14.xx)) |
 | Upstream downloads of the original 10 tools | **168,767** ([PLK mirror](https://github.com/itsPLK/ps5-payloads-mirror), 2026-12-29) |
@@ -182,6 +185,28 @@ gh api repos/fabiangold/ps5-1442-payloads/releases/latest --jq '.assets[] | "\(.
 
 ---
 
+---
+
+## Bundled third-party payload: ps5-db-restore
+
+[`ps5-db-restore`](https://github.com/Maleficent-Fee-6131/ps5-db-restore) v0.1.0 by [Maleficent-Fee-6131](https://github.com/Maleficent-Fee-6131) is bundled here as `payloads/ps5-db-restore_v0.1.0.elf` and listed in `payloads.json`, `SHA256SUMS` and the release. It is **not an upstream patch** - the ELF was built natively for firmware 14.42 (`cmp $0x14420000, %ebx` CRT check instead of the patched `%r14d` form; `tools/verify.sh` accepts both signatures).
+
+**What it does:** puts games back on the home screen after `app.db` / `appinfo.db` lost their entries (e.g. after a database rebuild) without re-downloading or reinstalling anything. On start it scans for three kinds of sources and detects each title from its `param.json`:
+
+| source | where | what is written |
+|---|---|---|
+| **fPKG on M.2** | `/mnt/ext1/user/app/<TITLE>/app.pkg` | reads `param.json`, icons, PlayGo and trophies from the package header; M.2 package rows (`contentLocation=0`, `metaDataPath=/user/appmeta/<TITLE>`, appinfo slot `prior:internal:1`) + metadata in `/user/appmeta/<TITLE>` and `/system_data/priv/appmeta/<TITLE>` |
+| **folder game** | folders with `sce_sys/param.json` + `eboot.bin` under `/mnt/ext1`, `/mnt/ext1/homebrew`, `/data/homebrew`, `/mnt/ext0`, `/mnt/usb0...7` (2 levels deep) | stages metadata into `/user/app/<TITLE>` and `/user/appmeta/<TITLE>`, folder-pattern rows (`contentLocation=2`, appinfo slot `prior:internal:0`) and `/user/app/<TITLE>/mount.lnk` |
+| **exFAT image** | `*.exfat` in the same roots | reads `sce_sys/param.json` and the metadata **directly from the image** with a built-in read-only exFAT reader (no mounting), then like a folder game plus `mount_img.lnk` and `mount.lnk` = `/mnt/shadowmnt/<name>_<fnv1a32>` (ShadowMount+ format) |
+
+**Safety:** backs up `app.db` + `appinfo.db` to `/data/ps5upload/dbcopy/backup-dbr-<epoch>/` before writing, one transaction per title, `PRAGMA integrity_check`, idempotent (already registered titles are never touched), optional allowlist `/data/ps5upload/ps5_db_restore_titles.txt`, kernel-log prefix `[DBR]`.
+
+**Requirements:** jailbroken PS5 on 14.42 with a payload loader and kstuff-ng / ElKerninoStuff (needed to launch fPKGs). Folder and exFAT-image titles additionally need ShadowMount+ (or a similar mounter that honours `mount.lnk` / `mount_img.lnk`) running, because the payload itself does not mount anything.
+
+**Limits:** no downloads or copying of game data; no PS4 packages, DLC or standalone patch packages (`gp`); no `.ffpkg` / UFS / PFS / compressed images; no signature bypass or PlayGo repair; no automatic rollback (restore the backup manually). The fPKG/M.2 path was verified on hardware (a restored title launched from the new rows); the folder/exFAT-image paths follow working reference installations and ShadowMount+ formats but were not yet run on hardware in v0.1.0.
+
+Full README, database layout and build instructions: <https://github.com/Maleficent-Fee-6131/ps5-db-restore>
+
 ## ✅ Compatibility & documentation
 
 | Document | Contents |
@@ -229,10 +254,10 @@ Works on ELFs **and** UFS/FFPKG images (e.g. `PPSA99177.ffpkg`). Verifies all op
 ```text
 .
 ├── assets/                 boot-flow.gif, auto-update.gif
-├── config/patch-list.json  upstream URLs + checksums for all 46 payloads
+├── config/patch-list.json  upstream URLs + checksums for 46 patched + 1 bundled payload
 ├── docs/                   FIRST-TIME-JAILBREAK.md, ELNINO-GUIDE.md,
 │                           CONFIRMED-14.42.md, SURVEY.md
-├── payloads/               46 patched ELFs + SHA256SUMS
+├── payloads/               46 patched ELFs + bundled ps5-db-restore_v0.1.0.elf + SHA256SUMS
 ├── payloads.json           Payload Manager source (auto-updated)
 ├── tools/                  patch-1442.py, verify.sh, survey.py,
 │                           auto-update.py, make-banner.mjs

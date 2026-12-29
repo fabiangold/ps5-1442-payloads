@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- Bundled third-party payload `ps5-db-restore` v0.1.0 by [Maleficent-Fee-6131](https://github.com/Maleficent-Fee-6131/ps5-db-restore): restores `app.db`/`appinfo.db` entries after a database rebuild for M.2 fPKGs, folder games and exFAT images (`payloads/ps5-db-restore_v0.1.0.elf`, `payloads.json`, release asset).
+- `tools/verify.sh` also accepts the native 14.42 CRT check `cmp $0x14420000, %ebx` (`81 fb 00 00 42 14`) used by the bundled payload.
+
 ## v1.2-14.42
 - Fixed Release sync: `auto-update.yml` now re-uploads changed assets to `v1.0-14.42` and removes stale `.elf` buttons, so GitHub Release download buttons always match `main`.
 - Redesigned repository homepage: animated `auto-update.gif`, Mermaid flow diagrams, quick-start cards, statistics bar, collapsible 46-payload download table, FAQ/troubleshooting.
