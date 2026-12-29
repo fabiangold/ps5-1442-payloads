@@ -15,7 +15,7 @@
 | 4 | **ShadowMountPlus** | Mountet `/data/homebrew/` & FFPKG-Images → Spiele/Apps im Home-Menü | [drakmor/ShadowMountPlus](https://github.com/drakmor/ShadowMountPlus) · Web-UI Port **10101** |
 | 5 | **elfldr** | Nimmt ELFs auf Port **9021** entgegen (kommt mit ElNino) | [ps5-payload-dev/elfldr](https://github.com/ps5-payload-dev/elfldr) |
 | 6 | **FTP-Server** (`ftpsrv` oder `zftpd`) | Dateien per FTP auf `/data/homebrew/` kopieren (Port **2121**) | [ps5-payload-dev/ftpsrv](https://github.com/ps5-payload-dev/ftpsrv) · [seregonwar/zftpd](https://github.com/seregonwar/zftpd) |
-| 7 | **klogsrv** | Echtzeit-Systemlog auf Port **3232** (unverzichtbar bei Fehlern) | [itsPLK/ps5-payloads-mirror](https://github.com/itsPLK/ps5-payloads-mirror/releases/tag/payloads-mirror) (`klogsrv_v0.9.elf`) |
+| 7 | **klogsrv** | Systemprotokoll in Echtzeit auf Port **3232** (unverzichtbar bei Fehlern) | [itsPLK/ps5-payloads-mirror](https://github.com/itsPLK/ps5-payloads-mirror/releases/tag/payloads-mirror) (`klogsrv_v0.9.elf`) |
 | 8 | **nanoDNS** (optional) | DNS-Filter/Hosts für Browser-Hosts | [drakmor/nanoDNS](https://github.com/drakmor/nanoDNS) |
 | 9 | **Store / Downloader** (optional) | Apps & Spiele direkt auf der Konsole | [Orbit Store 14.42](https://github.com/fabiangold/orbit-14.xx/releases/latest) · [PS5 Library 0.7.39 (14.42)](https://github.com/deox1111/ps5-library) |
 | 10 | **Diese 14.42-Patch-Sammlung** | 46 gepatchte Payloads für FW 14.42 | [fabiangold/ps5-1442-payloads](https://github.com/fabiangold/ps5-1442-payloads) |
@@ -68,7 +68,7 @@ https://raw.githubusercontent.com/fabiangold/ps5-1442-payloads/main/payloads.jso
 ```
 
 - Die **Official Repository**-Quelle liefert aktuelle Basis-Payloads (viele davon sind bereits 14.42-fähig).
-- Unsere Quelle liefert **46 für 14.42 gepatchte Payloads** und aktualisiert sich **automatisch alle 6 Stunden** bei neuen Upstream-Versionen.
+- Die automatische Veröffentlichung ist pausiert. Der bestehende Release ist ein historischer Stand.
 
 ## Schritt 5 — Erste Apps installieren
 
@@ -82,7 +82,7 @@ https://raw.githubusercontent.com/fabiangold/ps5-1442-payloads/main/payloads.jso
 
 Viele ältere ELFs (SDK ≤ v0.43) brechen auf 14.42 **vor `main()` mit `SIGILL`** ab (`rbx = 0xffffffb2`). Erkennungsmerkmal: Payload wird übertragen, aber kein Port öffnet sich, keine Meldung.
 
-**Lösung:** Nutze die [46 gepatchten Payloads](https://github.com/fabiangold/ps5-1442-payloads#all-46-patched-payloads) oder die [14.42-Orbit/Ps5-Library-Patches](https://github.com/fabiangold/orbit-14.xx/releases/latest). Die [vollständige Liste aller 102 bestätigten 14.42-ELFs](CONFIRMED-14.42.md) zeigt auch, welche Original-Payloads bereits 14.42-kompatibel sind.
+**Lösung:** Nutze die [46 gepatchten Payloads](https://github.com/fabiangold/ps5-1442-payloads#all-46-patched-payloads) oder die [14.42-Orbit/Ps5-Library-Patches](https://github.com/fabiangold/orbit-14.xx/releases/latest). Die [Bestandsaufnahme mit 102 Einträgen](CONFIRMED-14.42.md) dokumentiert die Ergebnisse der statischen Prüfung.
 
 ## Troubleshooting für Einsteiger
 

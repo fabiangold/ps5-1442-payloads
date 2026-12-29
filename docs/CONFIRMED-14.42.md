@@ -1,9 +1,10 @@
-# All confirmed 14.42-compatible PS5 payloads
+# PS5 14.42 static survey inventory
 
-Status as of **2026-12-29**, based on binary inspection of all 256 unique ELFs across the 7 Payload Manager sources configured on the console plus the official PLK mirror.
-- **46 patched here** (old 13.60 CRT → 14.42 offsets, verified via `tools/verify.sh`)
-- **56 already 14.42-capable upstream** (contain `cmpl $0x14420000`)
-- **4 additional patched payloads** in [fabiangold/orbit-14.xx](https://github.com/fabiangold/orbit-14.xx): `orbit_store-14.42.elf`, `orbit_store-14.42-multifw.elf`, `PPSA99177-14.42.ffpkg` (TV app), `ps5-library-14.42.elf` (in earlier release)
+The **2026-12-29** survey classified files by binary inspection. The inventory
+records 46 patched entries and 56 upstream entries. Runtime compatibility for
+individual files is unconfirmed unless a dated hardware-test report identifies
+the exact version and scenario. See [the survey notes](SURVEY.md) and
+[artifact provenance](../SOURCE-NOTES.md) for the recorded evidence.
 
 ## Patched by this repository (46)
 
@@ -56,7 +57,7 @@ Status as of **2026-12-29**, based on binary inspection of all 256 unique ELFs a
 | YetAnotherControllerEnabler | v0.0.1 | `yetanothercontrollerenabler.elf` | `e76861118141aba00c2ffd9f33fe38bbc7f1d3ce51ffb151463a6a9fec4edb71` |
 | ytps5-sponsorblock | v1.4.0 | `ytps5.elf` | `5621026406633bba5dd32c5036b72129cc42bb15f94c7aeac5d96be9949fe36f` |
 
-## Already 14.42-capable upstream (56)
+## Upstream entries classified by static inspection (56)
 
 | Payload | Version | File | Source |
 |---|---|---|---|
@@ -120,4 +121,4 @@ Status as of **2026-12-29**, based on binary inspection of all 256 unique ELFs a
 ## Notes
 
 - `OTHER_CRT` (128 files) have a different or absent firmware switch and need individual analysis; see `docs/SURVEY.md`.
-- Newer upstream versions of the 46 patched payloads are picked up automatically by `tools/auto-update.py` (GitHub Action every 6 h).
+- The publishing workflows are paused. The release page records a historical snapshot.

@@ -1,6 +1,6 @@
 # ElNino (BreadJS) auf PS5 14.42 ausführen
 
-**ElNino** ist die aktuelle WebKit-Jailbreak-Kette von **BreadJS, Ascend & GK1899** für die Firmwares **14.00, 14.10, 14.20, 14.22, 14.23, 14.40 und 14.42**. Sie startet `elfldr.elf` (Port **9021**) und öffnet damit die Möglichkeit, beliebige ELF-Payloads zu laden.
+**ElNino** ist die aktuelle WebKit-Jailbreak-Kette von **BreadJS, Ascend & GK1899** für die Firmware-Versionen **14.00, 14.10, 14.20, 14.22, 14.23, 14.40 und 14.42**. Sie startet `elfldr.elf` (Port **9021**) und öffnet damit die Möglichkeit, beliebige ELF-Payloads zu laden.
 
 - Projekt: [github.com/BreadJS/elnino](https://github.com/BreadJS/elnino)
 - Live-Seite: [breadjs.github.io/elnino/](https://breadjs.github.io/elnino/)
@@ -74,7 +74,6 @@ Details und Download-Links: **[FIRST-TIME-JAILBREAK.md](FIRST-TIME-JAILBREAK.md)
 | Browser öffnet sich nicht aus User's Guide | DNS `45.56.67.85` Primary, Secondary **leer**, Verbindung neu herstellen |
 | Seite lädt, Logs bleiben leer | HTTPS/Internet prüfen; exakt `https://breadjs.github.io/elnino/` aufrufen; Cache löschen |
 | „Connection refused“ auf 9021 | ElNino-Kette nicht bis zum Ende gelaufen → erneut ausführen; prüfen ob anderer Dienst Port 9021 belegt |
-| Payloads crashen mit `SIGILL` / `rbx=00000000ffffffb2` | Alte SDK-ELF (≤ v0.43) → [46 gepatchte 14.42-Payloads](../README.md#all-46-patched-payloads) verwenden |
 | FPKG/App installiert sich nicht | `kstuff-ng 14.xx` vor ShadowMountPlus laden; auf „FPKG patch installed successfully“ warten |
 | Nach Reboot alles weg | Normal: Jailbreak muss erneut ausgeführt werden; Autoload im Payload Manager einrichten |
 

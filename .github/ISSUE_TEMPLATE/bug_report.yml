@@ -1,43 +1,44 @@
-name: Bug report
-description: Report a problem with a patched 14.42 payload
+name: Repository report
+description: Report a checksum, source attribution, release, or documentation problem.
+title: "[Repository] "
 labels: [bug]
 body:
-  - type: input
-    id: firmware
-    attributes:
-      label: PS5 firmware
-      placeholder: "14.42"
-    validations:
-      required: true
   - type: dropdown
-    id: payload
+    id: category
     attributes:
-      label: Which patched payload?
+      label: Category
       options:
-        - ftpsrv v0.23
-        - ps5-app-dumper v2.10
-        - ps5-exporter v0.3.2
-        - ps5-smbd v0.3.0
-        - ps4mount v0.8.0
-        - LiveShell v1.7.0
-        - Disk Space Analyzer v1.6.2
-        - orbit-play-ps5 v0.8.1
-        - PSWloader v1.4.22
-        - ps5-homeassistant v0.3.0
-        - Other
+        - Checksum or file integrity
+        - Source or license
+        - Release metadata
+        - Documentation
     validations:
       required: true
   - type: input
-    id: kstuff
+    id: reference
     attributes:
-      label: kstuff-ng / ElKerninoStuff version
-      placeholder: "0.1.3+"
+      label: Release tag or commit
+      placeholder: v1.0-14.42 or a commit SHA
     validations:
-      required: false
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: Exact filename or documentation path
+      placeholder: SOURCE-NOTES.md
+    validations:
+      required: true
   - type: textarea
     id: description
     attributes:
-      label: What happens?
-      description: Include klog output (especially SIGILL / reason / rbx) and the exact SHA-256 of the ELF you launched.
+      label: What did you expect, and what did you observe?
+      description: Identify the affected entry or section. Include the expected and observed checksum where relevant.
     validations:
       required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting reference or redacted log
+      description: Remove tokens, credentials, IP addresses, and personal paths before posting.
+    validations:
+      required: false
