@@ -23,6 +23,11 @@ its recorded digest. An upstream statement is reported evidence from that
 project. Hardware confirmation requires a dated report naming the exact
 artifact and scenario.
 
+## Transfer tools
+
+[FTP transfer status](docs/FTP-TRANSFER-STATUS.md) compares local and remote
+file sizes and can watch an existing transfer from the command line.
+
 ## Report a problem
 
 Use the [repository issue form](https://github.com/fabiangold/ps5-1442-payloads/issues/new?template=bug_report.yml)
