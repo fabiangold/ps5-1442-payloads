@@ -10,7 +10,7 @@
 
 **46 patched homebrew payloads + 56 already 14.42-ready + 102 confirmed ELFs — no more `SIGILL` on firmware 14.42.**
 
-**Bundled third-party payload:** [`ps5-db-restore` v0.1.0](https://github.com/Maleficent-Fee-6131/ps5-db-restore) by [Maleficent-Fee-6131](https://github.com/Maleficent-Fee-6131) - restores `app.db` / `appinfo.db` game entries after a database rebuild (M.2 fPKGs, folder games, exFAT images). Built natively for 14.42 (not a CRT patch).
+**Bundled third-party payload:** [`ps5-db-restore` v0.1.0](https://github.com/Maleficent-Fee-6131/ps5-db-restore) by [Maleficent-Fee-6131](https://github.com/Maleficent-Fee-6131) - restores `app.db` / `appinfo.db` game entries after a factory reset / database rebuild (M.2 fPKGs, folder games, exFAT images). Built natively for 14.42 (not a CRT patch).
 
 ![Animated boot flow: SIGILL before / main() after](assets/boot-flow.gif)
 
@@ -191,7 +191,7 @@ gh api repos/fabiangold/ps5-1442-payloads/releases/latest --jq '.assets[] | "\(.
 
 [`ps5-db-restore`](https://github.com/Maleficent-Fee-6131/ps5-db-restore) v0.1.0 by [Maleficent-Fee-6131](https://github.com/Maleficent-Fee-6131) is bundled here as `payloads/ps5-db-restore_v0.1.0.elf` and listed in `payloads.json`, `SHA256SUMS` and the release. It is **not an upstream patch** - the ELF was built natively for firmware 14.42 (`cmp $0x14420000, %ebx` CRT check instead of the patched `%r14d` form; `tools/verify.sh` accepts both signatures).
 
-**What it does:** puts games back on the home screen after `app.db` / `appinfo.db` lost their entries (e.g. after a database rebuild) without re-downloading or reinstalling anything. On start it scans for three kinds of sources and detects each title from its `param.json`:
+**What it does:** puts games back on the home screen after `app.db` / `appinfo.db` lost their entries (e.g. after a factory reset or database rebuild) without re-downloading or reinstalling anything. On start it scans for three kinds of sources and detects each title from its `param.json`:
 
 | source | where | what is written |
 |---|---|---|
