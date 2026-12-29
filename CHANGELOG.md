@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.2-14.42
+- Fixed Release sync: `auto-update.yml` now re-uploads changed assets to `v1.0-14.42` and removes stale `.elf` buttons, so GitHub Release download buttons always match `main`.
+- Redesigned repository homepage: animated `auto-update.gif`, Mermaid flow diagrams, quick-start cards, statistics bar, collapsible 46-payload download table, FAQ/troubleshooting.
+- Added German beginner guide `docs/FIRST-TIME-JAILBREAK.md` (essential payloads with links, autoload order, sources) and `docs/ELNINO-GUIDE.md` (current BreadJS ElNino chain on 14.42).
+
 ## v1.1-14.42
 - Expanded from 10 to 46 patched payloads (36 additional distinct tools from the community sources configured in Payload Manager).
 - Added `config/patch-list.json`, `tools/auto-update.py` and `.github/workflows/auto-update.yml` (every 6 h) so newer upstream versions are patched and pushed to `main` automatically; `payloads.json` now points directly at `main` for instant Payload Manager updates.

@@ -21,6 +21,7 @@ jobs:
         run: bash tools/verify.sh
 
       - name: Commit and push if anything changed
+        id: commit
         run: |
           if ! git diff --quiet -- config/patch-list.json payloads.json payloads/ || [ -n "$(git ls-files --others --exclude-standard payloads/)" ]; then
             git config user.name "github-actions[bot]"
@@ -28,6 +29,23 @@ jobs:
             git add config/patch-list.json payloads.json payloads/
             git commit -m "Auto-update patched 14.42 payloads from upstream"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Already up to date."
           fi
+
+      - name: Sync Release download buttons with main
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0-14.42"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "PS5 14.42 Patched Payloads" --generate-notes
+          # Remove assets that no longer exist in payloads/ so buttons never point to stale files
+          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}/assets" --jq '.[].name' | while read -r name; do
+            case "$name" in
+              *.elf|SHA256SUMS) [ -f "payloads/$name" ] || gh api -X DELETE "repos/${GITHUB_REPOSITORY}/releases/assets/$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}/assets" --jq --arg n "$name" '.[] | select(.name==$n) | .id')" >/dev/null ;;
+            esac
+          done
+          gh release upload "$TAG" payloads/*.elf payloads/SHA256SUMS payloads.json tools/patch-1442.py tools/verify.sh tools/auto-update.py --clobber
