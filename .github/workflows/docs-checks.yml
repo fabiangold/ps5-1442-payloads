@@ -2,20 +2,8 @@ name: Documentation checks
 
 on:
   pull_request:
-    paths:
-      - '**.md'
-      - '.github/ISSUE_TEMPLATE/**'
-      - '.github/workflows/docs-checks.yml'
-      - 'payloads.json'
-      - 'tools/check-docs.py'
   push:
     branches: [main]
-    paths:
-      - '**.md'
-      - '.github/ISSUE_TEMPLATE/**'
-      - '.github/workflows/docs-checks.yml'
-      - 'payloads.json'
-      - 'tools/check-docs.py'
   workflow_dispatch:
 
 permissions:
