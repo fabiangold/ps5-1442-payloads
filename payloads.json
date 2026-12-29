@@ -1,0 +1,105 @@
+{
+  "name": "PS5 14.42 Patched Payloads",
+  "payloads": [
+    {
+      "name": "Disk Space Analyzer (14.42)",
+      "filename": "ps5-disk-space-analyzer_v1.6.2.elf",
+      "url": "https://github.com/fabiangold/ps5-1442-payloads/releases/download/v1.0-14.42/ps5-disk-space-analyzer_v1.6.2.elf",
+      "description": "Patched for PS5 FW 14.42 (upstream v1.6.2): Storage usage by folder, game and file; delete, move, export report",
+      "version": "v1.6.2-14.42",
+      "category": "Files & Saves",
+      "checksum": "5af9f1e2bea9a38ac5062fd88b5867e0af42e0e239e632565cc592e5e2d01ec4",
+      "receiveProtocol": 1
+    },
+    {
+      "name": "ftpsrv (14.42)",
+      "filename": "ftpsrv_v0.23.elf",
+      "url": "https://github.com/fabiangold/ps5-1442-payloads/releases/download/v1.0-14.42/ftpsrv_v0.23.elf",
+      "description": "Patched for PS5 FW 14.42 (upstream v0.23): A simple FTP server that accepts connections on port 2121",
+      "version": "v0.23-14.42",
+      "category": "Networking & Servers",
+      "checksum": "a6dc88479073cde72cd630abb8f11ca9e70ef3676f324076cc244d44f2afdc11",
+      "receiveProtocol": 1
+    },
+    {
+      "name": "LiveShell (14.42)",
+      "filename": "LiveShell_v1.7.0.elf",
+      "url": "https://github.com/fabiangold/ps5-1442-payloads/releases/download/v1.0-14.42/LiveShell_v1.7.0.elf",
+      "description": "Patched for PS5 FW 14.42 (upstream v1.7.0): Animated backgrounds for PS5 home screen.",
+      "version": "v1.7.0-14.42",
+      "category": "Utilities & Tools",
+      "checksum": "96d4f1e5b9a997749571d90a0ac9fd04b4822baacbc9bcd619b15cb9b4a03dbe",
+      "receiveProtocol": 1
+    },
+    {
+      "name": "orbit-play-ps5 (14.42)",
+      "filename": "orbit-play-ps5_v0.8.1.elf",
+      "url": "https://github.com/fabiangold/ps5-1442-payloads/releases/download/v1.0-14.42/orbit-play-ps5_v0.8.1.elf",
+      "description": "Patched for PS5 FW 14.42 (upstream v0.8.1): Remote Play helper for jailbroken PS5s (requires PC app)",
+      "version": "v0.8.1-14.42",
+      "category": "Networking & Servers",
+      "checksum": "0e2ce81c6caa708327bbb21b4e8f0cc8cdad1760320b8218029a6ac5dcd3d458",
+      "receiveProtocol": 1
+    },
+    {
+      "name": "ps4mount (14.42)",
+      "filename": "ps4mount_v0.8.0.elf",
+      "url": "https://github.com/fabiangold/ps5-1442-payloads/releases/download/v1.0-14.42/ps4mount_v0.8.0.elf",
+      "description": "Patched for PS5 FW 14.42 (upstream v0.8.0): Play PS4 fake PKGs on a jailbroken PS5 straight from a USB drive, without installing them.",
+      "version": "v0.8.0-14.42",
+      "category": "Games",
+      "checksum": "19ece4c2e7d00f90e2cee1f6a522cd74fd8db241803731ea52084ea6ea68e871",
+      "receiveProtocol": 1
+    },
+    {
+      "name": "ps5-app-dumper (14.42)",
+      "filename": "ps5-app-dumper_v2.10.elf",
+      "url": "https://github.com/fabiangold/ps5-1442-payloads/releases/download/v1.0-14.42/ps5-app-dumper_v2.10.elf",
+      "description": "Patched for PS5 FW 14.42 (upstream v2.10): A small utility to dump PS5 application files from the console's pfsmnt to a connected USB storage device.",
+      "version": "v2.10-14.42",
+      "category": "Games",
+      "checksum": "2ec6c4e7e0ee50b394121919da4a0de0c960a72c78518a0264b51ff3bee6cf70",
+      "receiveProtocol": 1
+    },
+    {
+      "name": "ps5-exporter (14.42)",
+      "filename": "ps5-exporter_v0.3.2.elf",
+      "url": "https://github.com/fabiangold/ps5-1442-payloads/releases/download/v1.0-14.42/ps5-exporter_v0.3.2.elf",
+      "description": "Patched for PS5 FW 14.42 (upstream v0.3.2): Prometheus exporter for a jailbroken PS5",
+      "version": "v0.3.2-14.42",
+      "category": "Monitoring & Debugging",
+      "checksum": "59945aefbbc206e7dd01403e94cf7bfcddca8e80c628c2375a04dcf56a3c8f08",
+      "receiveProtocol": 1
+    },
+    {
+      "name": "ps5-homeassistant (14.42)",
+      "filename": "ps5-homeassistant_v0.3.0.elf",
+      "url": "https://github.com/fabiangold/ps5-1442-payloads/releases/download/v1.0-14.42/ps5-homeassistant_v0.3.0.elf",
+      "description": "Patched for PS5 FW 14.42 (upstream v0.3.0): Makes your PS5 a Home Assistant device over MQTT: sensors, notifications, controls",
+      "version": "v0.3.0-14.42",
+      "category": "Monitoring & Debugging",
+      "checksum": "c56fd94e0976eded4dd5739bed34a0b2d0e19d331d744dcd89c0340ed2626fe0",
+      "receiveProtocol": 1
+    },
+    {
+      "name": "ps5-smbd (14.42)",
+      "filename": "ps5-smbd_v0.3.0.elf",
+      "url": "https://github.com/fabiangold/ps5-1442-payloads/releases/download/v1.0-14.42/ps5-smbd_v0.3.0.elf",
+      "description": "Patched for PS5 FW 14.42 (upstream v0.3.0): SMB (Windows file sharing) server for /data and /mnt; login ps5/ps5",
+      "version": "v0.3.0-14.42",
+      "category": "Networking & Servers",
+      "checksum": "0bf69ab200c19cbd534994769f425c0891bfa607a5d969d14002376cdc85f276",
+      "receiveProtocol": 1
+    },
+    {
+      "name": "PSWloader (14.42)",
+      "filename": "PSWloader_v1.4.22.elf",
+      "url": "https://github.com/fabiangold/ps5-1442-payloads/releases/download/v1.0-14.42/PSWloader_v1.4.22.elf",
+      "description": "Patched for PS5 FW 14.42 (upstream v1.4.22): Boots a custom UEFI to run Windows 11 natively on PS5",
+      "version": "v1.4.22-14.42",
+      "category": "Loaders",
+      "checksum": "23e3b275b03316ce664a8592135ba5027e7ab671fcdc8ed5b0a793c2c514256d",
+      "receiveProtocol": 1
+    }
+  ]
+}
