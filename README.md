@@ -16,6 +16,7 @@ is a historical snapshot. GitHub release immutability applies to future releases
 | [Survey inventory](docs/CONFIRMED-14.42.md) | Static classifications from the December 29, 2026 survey |
 | [Artifact provenance](SOURCE-NOTES.md) | Recorded versions, upstream commits, license evidence, and open items |
 | [Changelog](CHANGELOG.md) | Repository history |
+| [Repository maintenance](docs/MAINTENANCE.md) | Branch rules, documentation checks and evidence review |
 | [License](LICENSE) | License for this repository. Upstream license evidence is listed per artifact. |
 
 The survey records file inspection. A SHA-256 comparison checks a file against

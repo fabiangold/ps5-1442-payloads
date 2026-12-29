@@ -20,11 +20,24 @@ jobs:
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
         with:
           python-version: '3.12'
-      - name: Install pinned YAML parser
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: '24'
+      - name: Install pinned documentation parsers
         run: |
           python3 -m venv "$RUNNER_TEMP/docs-venv"
           "$RUNNER_TEMP/docs-venv/bin/python" -m pip install --only-binary=:all: --require-hashes -r /dev/stdin <<'EOF'
           PyYAML==6.0.3 --hash=sha256:ba1cc08a7ccde2d2ec775841541641e4548226580ab850948cbfda66a1befcdc
+          markdown-it-py==4.4.0 --hash=sha256:54aabf22be5c222fb6267aa11bed4c616658c7cee1ba0dc9bd87a1e3258395ad
+          mdurl==0.1.2 --hash=sha256:84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8
           EOF
       - name: Check repository documentation
         run: '"$RUNNER_TEMP/docs-venv/bin/python" tools/check-docs.py'
+      - name: Install locked spelling dependencies
+        run: npm ci --prefix .github/spellcheck --ignore-scripts --no-audit --no-fund
+      - name: Check German and English Markdown spelling
+        shell: bash
+        run: |
+          mapfile -d '' -t markdown < <(git ls-files -z -- '*.md')
+          node .github/spellcheck/node_modules/cspell/bin.mjs lint --no-config-search \
+            -c .github/spellcheck/cspell.json --no-progress --root "$GITHUB_WORKSPACE" "${markdown[@]}"
