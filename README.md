@@ -2,15 +2,16 @@
 
 [![Downloads (repo)](https://img.shields.io/github/downloads/fabiangold/ps5-1442-payloads/total?label=downloads%20here&color=0095ff)](https://github.com/fabiangold/ps5-1442-payloads/releases)
 [![Latest release downloads](https://img.shields.io/github/downloads/fabiangold/ps5-1442-payloads/v1.0-14.42/total?label=v1.0--14.42%20downloads&color=52d39a)](https://github.com/fabiangold/ps5-1442-payloads/releases/tag/v1.0-14.42)
+[![Auto-update](https://img.shields.io/badge/auto--update-every%206h-6fe4ff)](.github/workflows/auto-update.yml)
 [![Release](https://img.shields.io/github/v/release/fabiangold/ps5-1442-payloads?color=6fe4ff)](https://github.com/fabiangold/ps5-1442-payloads/releases/latest)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 [![PS5 FW 14.42](https://img.shields.io/badge/PS5-FW%2014.42-0095ff)](https://github.com/ps5-payload-dev/sdk)
 
 ![Animated boot flow: SIGILL before / main() after](assets/boot-flow.gif)
 
-Ten popular PS5 homebrew ELF payloads that work on firmware **13.60** but die with `SIGILL` on **14.42**, patched and verified. Each patch is a minimal, signature-checked in-place edit of `__kernel_init()` in the PS5 Payload SDK CRT — no application logic was changed.
+**46 homebrew ELF payloads** that work on firmware **13.60** but die with `SIGILL` on **14.42**, patched and verified — plus **56 more** already 14.42-capable payloads documented in [`docs/CONFIRMED-14.42.md`](docs/CONFIRMED-14.42.md). Every patch is a minimal, signature-checked in-place edit of `__kernel_init()` in the PS5 Payload SDK CRT; no application logic was changed.
 
-> **Popularity:** the original upstream releases of these **10** payloads have been downloaded **168,767 times** ([itsPLK/ps5-payloads-mirror](https://github.com/itsPLK/ps5-payloads-mirror), snapshot 2026-12-29). The badges above track downloads of *this* repository's patched builds live.
+> **Popularity:** the original upstream releases of the first 10 payloads alone have **168,767 downloads** ([itsPLK/ps5-payloads-mirror](https://github.com/itsPLK/ps5-payloads-mirror), snapshot 2026-12-29). Live download badges for this repo are above.
 
 ---
 
@@ -47,24 +48,61 @@ The correct 14.40/14.42 kernel offsets come from `ps5-payload-dev/sdk` commit `d
 
 ---
 
-## Patched payloads & download statistics
+## All 46 patched payloads
 
-Every ELF in `payloads/` was generated directly from its exact upstream release with `tools/patch-1442.py` and verified by `tools/verify.sh` (SHA-256 **and** `cmpl $0x14420000` signature). Sorted by upstream popularity:
+Every ELF in `payloads/` was generated directly from its exact upstream release with `tools/patch-1442.py` and verified by `tools/verify.sh` (SHA-256 **and** `cmpl $0x14420000` signature). Full upstream URLs, original checksums and per-file SHA-256 hashes are in `config/patch-list.json`, `payloads.json` and `payloads/SHA256SUMS`.
 
-| Payload | Upstream version | Patched file | Upstream downloads | Patched SHA-256 |
-|---|---|---|---:|---|
-| ftpsrv | v0.23 | `ftpsrv_v0.23.elf` | 41,247 | `a6dc88479073cde72cd630abb8f11ca9e70ef3676f324076cc244d44f2afdc11` |
-| ps5-app-dumper | v2.10 | `ps5-app-dumper_v2.10.elf` | 37,728 | `2ec6c4e7e0ee50b394121919da4a0de0c960a72c78518a0264b51ff3bee6cf70` |
-| ps4mount | v0.8.0 | `ps4mount_v0.8.0.elf` | 24,562 | `19ece4c2e7d00f90e2cee1f6a522cd74fd8db241803731ea52084ea6ea68e871` |
-| LiveShell | v1.7.0 | `LiveShell_v1.7.0.elf` | 24,094 | `96d4f1e5b9a997749571d90a0ac9fd04b4822baacbc9bcd619b15cb9b4a03dbe` |
-| Disk Space Analyzer | v1.6.2 | `ps5-disk-space-analyzer_v1.6.2.elf` | 19,527 | `5af9f1e2bea9a38ac5062fd88b5867e0af42e0e239e632565cc592e5e2d01ec4` |
-| orbit-play-ps5 | v0.8.1 | `orbit-play-ps5_v0.8.1.elf` | 8,424 | `0e2ce81c6caa708327bbb21b4e8f0cc8cdad1760320b8218029a6ac5dcd3d458` |
-| ps5-exporter | v0.3.2 | `ps5-exporter_v0.3.2.elf` | 4,054 | `59945aefbbc206e7dd01403e94cf7bfcddca8e80c628c2375a04dcf56a3c8f08` |
-| ps5-smbd | v0.3.0 | `ps5-smbd_v0.3.0.elf` | 3,143 | `0bf69ab200c19cbd534994769f425c0891bfa607a5d969d14002376cdc85f276` |
-| ps5-homeassistant | v0.3.0 | `ps5-homeassistant_v0.3.0.elf` | 3,080 | `c56fd94e0976eded4dd5739bed34a0b2d0e19d331d744dcd89c0340ed2626fe0` |
-| PSWloader | v1.4.22 | `PSWloader_v1.4.22.elf` | 2,908 | `23e3b275b03316ce664a8592135ba5027e7ab671fcdc8ed5b0a793c2c514256d` |
+| Payload | Upstream version | Patched file |
+|---|---|---|
+| Any-Pad-ps5 | v0.9.5-beta | `anypad-ps5-0.9.5-beta.elf` |
+| AnyACE-PS5 | v0.9.3-beta | `anyace-ps5-0.9.3-beta.elf` |
+| BlackwireSMB | v0.3.0-beta.3 | `blackwire.elf` |
+| BlueBird | v1.0.0 | `bluebird.elf` |
+| BlueV | v0.5.0 | `bluev.elf` |
+| CALLiONE | v2.0.5 | `callione-2.0.5.elf` |
+| davinci-core | v1.0.1 | `davinci-core-v1.0.elf` |
+| Disk Space Analyzer | v1.6.2 | `ps5-disk-space-analyzer_v1.6.2.elf` |
+| ftpsrv | v0.23 | `ftpsrv_v0.23.elf` |
+| GT7Patcher | 0.41 | `gt7patcher_0.41.elf` |
+| Kabuki (librespot-ps5) | v2.0.0 | `kabuki-ps5_v2.0.0.elf` |
+| KeepAwake | v1.5.0 | `keepawake_ps5_v1.5.0.elf` |
+| LiveShell | v1.7.0 | `LiveShell_v1.7.0.elf` |
+| NP Fake Signin | v1.4 | `np-fake-signin_v1.4.elf` |
+| OmniPad | v1.0.4-hotfix1 | `OmniPad-PS5_v1.0.4-hotfix1.elf` |
+| orangehud | v1.2.0 | `orangehud.elf` |
+| orbit-play-ps5 | v0.8.1 | `orbit-play-ps5_v0.8.1.elf` |
+| Pegasus DL | v1.11.0 | `pegasus_dl_v1.11.0.elf` |
+| pLinux5-NG | v0.1.0 | `plinux5-ng.elf` |
+| PoorDS4 | v0.3.0 | `poords4.elf` |
+| ps4mount | v0.8.0 | `ps4mount_v0.8.0.elf` |
+| PS5 Discord RPC | v2 | `ps5-discord-rpc_v2.elf` |
+| PS5 Themes | v2.05 | `ps5-theme_v2.05.elf` |
+| PS5 Themes (Stop) | v2.05 | `ps5-theme-stop_v2.05.elf` |
+| ps5-60FPS | v1.0.0 | `fps60.elf` |
+| ps5-airplay | v0.1.2 | `airplay-installer.elf` |
+| ps5-app-dumper | v2.10 | `ps5-app-dumper_v2.10.elf` |
+| ps5-dualsense-deadzone | v0.1 | `ps5-dualsense-deadzone.elf` |
+| ps5-dualsense-overlay | v1.0.1 | `ps5-dualsense-overlay-v1.0.1.elf` |
+| ps5-exporter | v0.3.2 | `ps5-exporter_v0.3.2.elf` |
+| PS5-Game-Compressor | v1.1.1 | `game-compressor.elf` |
+| ps5-hltb | v0.2.0 | `hltb.elf` |
+| ps5-homeassistant | v0.3.0 | `ps5-homeassistant_v0.3.0.elf` |
+| ps5-hud-dualsense-overlay | v1.0.0 | `ps5-hud-dualsense-overlay-v1.0.0.elf` |
+| PS5-Media-Gallery-Payload | v0.1.3 | `ps5-media-gallery.elf` |
+| PS5-NetDis | v1.0.0 | `netdis.elf` |
+| ps5-playtime-tracker | v1.6.1 | `gowithme.club_v1.6.1.elf` |
+| ps5-signal | v0.2.1 | `ps5-signal.elf` |
+| ps5-smbd | v0.3.0 | `ps5-smbd_v0.3.0.elf` |
+| ps5-tailscale | 1.0.0 | `tailscale-1.0.0.elf` |
+| PSWloader | v1.4.22 | `PSWloader_v1.4.22.elf` |
+| rdr2-60fps-runtime-patcher | v2.0 | `reddead2.60fps_v2.0.elf` |
+| spotless | v0.2.0-beta | `spotless.elf` |
+| y2jb-update-blocker | v1.0.2 | `yt-blocker_v1.0.2.elf` |
+| YetAnotherControllerEnabler | v0.0.1 | `yetanothercontrollerenabler.elf` |
+| ytps5-sponsorblock | v1.4.0 | `ytps5.elf` |
 
-**Upstream downloads** = GitHub download count of the original unpatched ELF in the official [itsPLK/ps5-payloads-mirror `payloads-mirror` release](https://github.com/itsPLK/ps5-payloads-mirror/releases/tag/payloads-mirror) as of **2026-12-29** (total **168,767** for these 10 tools). Downloads of *our* patched builds are shown live in the badges at the top and can be inspected per file with:
+### Upstream download popularity
+The first 10 payloads (from the official PLK mirror) account for **168,767 upstream downloads** as of 2026-12-29: `ftpsrv` 41,247 · `ps5-app-dumper` 37,728 · `ps4mount` 24,562 · `LiveShell` 24,094 · `Disk Space Analyzer` 19,527 · `PSWloader` 2,908 · `ps5-exporter` 4,054 · `ps5-smbd` 3,143 · `ps5-homeassistant` 3,080 · `orbit-play-ps5` 8,424. Downloads of *our* patched builds are shown live in the badges above; per-asset counts:
 
 ```sh
 gh api repos/fabiangold/ps5-1442-payloads/releases/latest --jq '.assets[] | "\(.name): \(.download_count)"'
@@ -72,14 +110,25 @@ gh api repos/fabiangold/ps5-1442-payloads/releases/latest --jq '.assets[] | "\(.
 
 ---
 
+## Automatic upstream updates (Payload Manager)
+
+`payloads.json` is generated from `config/patch-list.json` and points directly at
+`https://raw.githubusercontent.com/fabiangold/ps5-1442-payloads/main/payloads/<filename>`.
+
+- [`.github/workflows/auto-update.yml`](.github/workflows/auto-update.yml) runs **every 6 hours** (and on manual dispatch): [`tools/auto-update.py`](tools/auto-update.py) checks all 4 upstream source manifests configured on PS5, picks the newest upstream version for every tracked payload, verifies its upstream SHA-256, patches the 14.42 CRT, and regenerates `payloads.json` + `SHA256SUMS`.
+- If anything changed, the workflow commits and pushes to `main` — so the **newest patched version automatically appears in Payload Manager** on the next source refresh (press **Refresh** in Sources to force it immediately).
+- Stable payload names keep your installed slots; version strings are `<upstream>-14.42`.
+
+---
+
 ## How to install
 
 **Requirements:** jailbroken PS5 on **14.42** with `elfldr` listening on port **9021** (ElNino) and kstuff-ng / ElKerninoStuff **0.1.3+** with the 14.42 profile loaded.
 
-### Option A — Payload Manager source (easiest)
+### Option A — Payload Manager source (easiest, auto-updating)
 1. Open Payload Manager → **Settings → Manage Sources → Add Source**.
 2. Paste: `https://raw.githubusercontent.com/fabiangold/ps5-1442-payloads/main/payloads.json`
-3. Open the new source, pick a payload, press **Install**, then **Launch**.
+3. Open the new source, pick a payload, press **Install**, then **Launch**. Future upstream updates appear automatically here.
 
 ### Option B — Manual upload / FTP
 1. Download a patched `.elf` from `payloads/` or the [Release](../../releases/latest).
@@ -88,12 +137,15 @@ gh api repos/fabiangold/ps5-1442-payloads/releases/latest --jq '.assets[] | "\(.
 
 ### Verify your downloads
 ```sh
-# Keep the patched ELFs and SHA256SUMS together, then:
 bash tools/verify.sh
 ```
-The script checks all SHA-256 hashes in `payloads/SHA256SUMS` and confirms the `0x14420000` CRT instruction is present in every ELF.
+Checks all SHA-256 hashes in `payloads/SHA256SUMS` and confirms the `0x14420000` CRT instruction is present in every ELF.
 
 ---
+
+## Complete 14.42 compatibility list
+
+See [`docs/CONFIRMED-14.42.md`](docs/CONFIRMED-14.42.md) for **all 102 confirmed 14.42-compatible ELFs** (46 patched here + 56 already upstream-capable) plus the patched Orbit Store TV app and PS5 Library in [fabiangold/orbit-14.xx](https://github.com/fabiangold/orbit-14.xx). The survey of all 256 ELFs from your 7 configured sources is in [`docs/SURVEY.md`](docs/SURVEY.md).
 
 ## Troubleshooting
 
@@ -104,27 +156,16 @@ The script checks all SHA-256 hashes in `payloads/SHA256SUMS` and confirms the `
 | Port already in use (e.g. `ftpsrv` 2121, `ps5-smbd` 445) | Stop the old service/daemon that owns the port and relaunch. |
 | Want to patch another payload? | `python3 tools/patch-1442.py input.elf output.elf` — verifies all opcode/immediate guards and patches every matching CRT block (including embedded runtime copies). Use `tools/survey.py` to check compatibility first. |
 
-## Compatibility survey
-
-All **42** ELFs from the official PLK mirror were classified in [`docs/SURVEY.md`](docs/SURVEY.md):
-
-| Category | Count | Meaning |
-|---|---:|---|
-| **PATCHABLE** | 10 | Exact 13.60 CRT block, no 14.42 case → fixed here |
-| **ALREADY 14.42** | 13 | Already include `0x14420000` → no patch needed |
-| **OTHER CRT** | 19 | Different/absent firmware switch → needs individual analysis |
-
 ## Repository contents
 
-- `assets/boot-flow.gif` — animated before/after boot-flow illustration (regenerate with `tools/make-banner.mjs` + `ffmpeg`, requires `@resvg/resvg-js`)
-- `payloads/` — 10 patched ELFs + `SHA256SUMS`
-- `payloads.json` — Payload Manager source manifest (10 entries)
-- `tools/patch-1442.py` — signature-verified binary patcher (ELF & UFS/FFPKG)
-- `tools/verify.sh` — checksum + CRT signature verifier
-- `tools/survey.py` — classifier for the old-SDK firmware switch
-- `docs/SURVEY.md`, `CHANGELOG.md`, `SOURCE-NOTES.md`, `LICENSE`
-- `.github/workflows/release.yml` — rebuilds all 10 patched ELFs from the upstream mirror on tag push, verifies and publishes a Release
+- `assets/boot-flow.gif` — animated before/after boot-flow illustration (`tools/make-banner.mjs` to regenerate)
+- `payloads/` — 46 patched ELFs + `SHA256SUMS`
+- `payloads.json` — Payload Manager source manifest (46 entries, auto-updated)
+- `config/patch-list.json` — upstream tracking metadata for the auto-updater
+- `tools/patch-1442.py`, `tools/verify.sh`, `tools/survey.py`, `tools/auto-update.py`, `tools/make-banner.mjs`
+- `docs/CONFIRMED-14.42.md`, `docs/SURVEY.md`, `CHANGELOG.md`, `SOURCE-NOTES.md`, `LICENSE`
+- `.github/workflows/auto-update.yml` (every 6 h), `.github/workflows/release.yml` (on tag)
 
 ## Credits & license
 
-Payloads are unmodified upstream binaries except for the six firmware-offset immediates documented above. Copyright belongs to the respective upstream authors; upstream releases are GPL-3.0-or-later (see `SOURCE-NOTES.md` for links and original checksums). Kernel offsets from [ps5-payload-dev/sdk](https://github.com/ps5-payload-dev/sdk); upstream payload index and download counts from [itsPLK/ps5-payloads-mirror](https://github.com/itsPLK/ps5-payloads-mirror).
+Payloads are unmodified upstream binaries except for the six firmware-offset immediates documented above. Copyright belongs to the respective upstream authors; upstream releases are GPL-3.0-or-later (see `SOURCE-NOTES.md`). Kernel offsets from [ps5-payload-dev/sdk](https://github.com/ps5-payload-dev/sdk); upstream indices from the 7 public Payload Manager sources.

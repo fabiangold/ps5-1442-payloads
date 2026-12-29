@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1-14.42
+- Expanded from 10 to 46 patched payloads (36 additional distinct tools from the community sources configured in Payload Manager).
+- Added `config/patch-list.json`, `tools/auto-update.py` and `.github/workflows/auto-update.yml` (every 6 h) so newer upstream versions are patched and pushed to `main` automatically; `payloads.json` now points directly at `main` for instant Payload Manager updates.
+- Added `docs/CONFIRMED-14.42.md` listing all 102 confirmed 14.42-compatible ELFs (46 patched here + 56 already upstream-ready) plus Orbit Store TV app / PS5 Library patches.
+
 ## v1.0-14.42
 - Patched 10 payloads from the official PLK mirror `payloads_v2.json` for PS5 firmware 14.42:
   `ftpsrv v0.23`, `ps5-app-dumper v2.10`, `ps5-exporter v0.3.2`, `ps5-smbd v0.3.0`,
