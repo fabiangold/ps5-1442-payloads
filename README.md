@@ -4,11 +4,11 @@
 
 [![Downloads (repo)](https://img.shields.io/github/downloads/fabiangold/ps5-1442-payloads/total?label=total%20downloads&color=0095ff&style=for-the-badge)](https://github.com/fabiangold/ps5-1442-payloads/releases)
 [![Release downloads](https://img.shields.io/github/downloads/fabiangold/ps5-1442-payloads/v1.0-14.42/total?label=release%20downloads&color=52d39a&style=for-the-badge)](https://github.com/fabiangold/ps5-1442-payloads/releases/tag/v1.0-14.42)
-[![Auto-update](https://img.shields.io/badge/auto--update-every%206h-6fe4ff?style=for-the-badge)](.github/workflows/auto-update.yml)
+[Actions status](https://github.com/fabiangold/ps5-1442-payloads/actions) · [Historical release](https://github.com/fabiangold/ps5-1442-payloads/releases/tag/v1.0-14.42)
 [![FW 14.42](https://img.shields.io/badge/PS5-FW%2014.42-0095ff?style=for-the-badge)](https://github.com/BreadJS/elnino)
 [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=for-the-badge)](LICENSE)
 
-**46 patched homebrew payloads + 56 already 14.42-ready + 102 confirmed ELFs — no more `SIGILL` on firmware 14.42.**
+**Historical PS5 14.42 inventory.** The survey lists 46 patched artifacts and 56 upstream entries. A separate third-party build is recorded in [the artifact inventory](SOURCE-NOTES.md).
 
 **Bundled third-party payload:** [`ps5-db-restore` v0.1.0](https://github.com/Maleficent-Fee-6131/ps5-db-restore) by [Maleficent-Fee-6131](https://github.com/Maleficent-Fee-6131) - restores `app.db` / `appinfo.db` game entries after a factory reset / database rebuild (M.2 fPKGs, folder games, exFAT images). Built natively for 14.42 (not a CRT patch).
 
@@ -24,11 +24,11 @@
 |---|---:|
 | Patched payloads in this repo | **46** |
 | Bundled third-party payload | **[ps5-db-restore](https://github.com/Maleficent-Fee-6131/ps5-db-restore) v0.1.0** (native 14.42 build, not a CRT patch) |
-| Already 14.42-capable upstream ELFs documented | **56** |
-| Total confirmed 14.42-compatible ELFs | **102** (+ Orbit Store / TV app / PS5 Library in [orbit-14.xx](https://github.com/fabiangold/orbit-14.xx)) |
+| Upstream entries in the static survey | **56** |
+| Entries in the static survey | **102** |
 | Upstream downloads of the original 10 tools | **168,767** ([PLK mirror](https://github.com/itsPLK/ps5-payloads-mirror), 2026-12-29) |
 | Public sources scanned for patchable ELFs | **7** (256 unique ELFs) |
-| Auto-update interval | **every 6 hours** (GitHub Actions) |
+| Automated publishing | **Paused** |
 
 ## 🧭 Quick start — pick your path
 
@@ -37,7 +37,7 @@
 | **New to PS5 jailbreaking** | [🇩🇪 Erstmals jailbreaken: essenzielle Payloads & Schritte](docs/FIRST-TIME-JAILBREAK.md) |
 | **On 14.42 and need the jailbreak** | [🇩🇪 ElNino / BreadJS Schritt-für-Schritt](docs/ELNINO-GUIDE.md) · [breadjs.github.io/elnino](https://breadjs.github.io/elnino/) |
 | **Just want the patched payloads** | [Add the Payload Manager source](#-install--auto-update) or [browse `payloads/`](payloads/) |
-| **Curious which payloads work on 14.42** | [✅ Full confirmed list (102 ELFs)](docs/CONFIRMED-14.42.md) · [🔍 Full 256-ELF survey](docs/SURVEY.md) |
+| **Curious which payloads work on 14.42** | [Static survey inventory (102 entries)](docs/CONFIRMED-14.42.md) · [🔍 Full 256-ELF survey](docs/SURVEY.md) |
 | **Want to patch another ELF yourself** | [`tools/patch-1442.py`](#-patch-another-elf) |
 
 ---
@@ -70,25 +70,17 @@ The offsets come from `ps5-payload-dev/sdk` commit `dfcd88c5b30c6afd60a8ee771e46
 
 ---
 
-## 🔄 Automatic upstream updates — are the download buttons really updated?
+## Release and verification status
 
-**Yes — both the Payload Manager source and the GitHub Release download buttons now stay in sync.**
+The publishing workflows are paused. [v1.0-14.42](https://github.com/fabiangold/ps5-1442-payloads/releases/tag/v1.0-14.42)
+is a historical snapshot. GitHub release immutability applies to future releases
+in this repository.
 
-![Animated auto-update pipeline](assets/auto-update.gif)
-
-```mermaid
-flowchart LR
-  S["4 upstream<br/>source manifests"] --> C["auto-update.py<br/>cron every 6 h"]
-  C --> V["verify upstream SHA-256<br/>+ patch-1442.py"]
-  V --> M["main: payloads/*.elf<br/>payloads.json + SHA256SUMS"]
-  M --> PM["📱 Payload Manager<br/>shows newest version"]
-  M --> R["⬇️ GitHub Release v1.0-14.42<br/>assets synced with --clobber"]
-```
-
-- `payloads.json` points directly at `raw.githubusercontent.com/.../main/payloads/<file>` → a push to `main` is live **immediately** for Payload Manager.
-- `.github/workflows/auto-update.yml` also re-uploads changed files to the **Release `v1.0-14.42`** and deletes stale `.elf` assets → **the Release download buttons are refreshed too**.
-- Upstream version strings become `<upstream>-14.42`; stable payload names keep your installed slots.
-- Every update runs `tools/verify.sh` before committing (SHA-256 + `0x14420000` signature).
+| Evidence | Meaning |
+| --- | --- |
+| Static inspection | The [survey inventory](docs/CONFIRMED-14.42.md) records classifications from file inspection. A SHA-256 comparison verifies a file against its recorded digest. A CRT marker identifies a value present in the file. |
+| Upstream report | A claim attributed to a linked upstream source. See [artifact provenance](SOURCE-NOTES.md) for recorded versions and source references. |
+| Hardware evidence | A documented result for a specific artifact and scenario, with a date and source. Entries without this evidence have unconfirmed hardware status. |
 
 ---
 
@@ -96,25 +88,25 @@ flowchart LR
 
 **Requirements:** PS5 **14.42** with ElNino (`elfldr` on port **9021**) + kstuff-ng / ElKerninoStuff **0.1.3+**.
 
-### Option A — Payload Manager source (recommended, auto-updating)
+### Option A — Existing Payload Manager index
 1. **Settings → Manage Sources → Add Source**
 2. Paste:
    ```text
    https://raw.githubusercontent.com/fabiangold/ps5-1442-payloads/main/payloads.json
    ```
 3. Open **PS5 14.42 Patched Payloads**, press **Install**, then **Launch**.
-4. New upstream versions appear automatically (press **Refresh** in Sources to force an immediate check).
+4. The index reflects the files tracked in the repository. Automated publishing is paused.
 
 ### Option B — Download directly
-- **Always-current files:** [`payloads/`](payloads/) on `main` (each file has a direct Download button)
-- **Release bundle:** [v1.0-14.42 Releases](https://github.com/fabiangold/ps5-1442-payloads/releases/tag/v1.0-14.42) (all 46 ELFs + `SHA256SUMS`, synced by CI)
+- **Tracked files:** [`payloads/`](payloads/)
+- **Historical release:** [v1.0-14.42](https://github.com/fabiangold/ps5-1442-payloads/releases/tag/v1.0-14.42)
 - Upload the `.elf` via the Payload Manager web UI or FTP to `/data/pldmgr/payloads/local/<name>/`.
 
 ### Verify your downloads
 ```sh
 bash tools/verify.sh
 ```
-Checks every SHA-256 in `payloads/SHA256SUMS` **and** the `cmpl $0x14420000` CRT signature in every ELF.
+Checks every SHA-256 in `payloads/SHA256SUMS` **and** the `cmpl $0x14420000` CRT marker in each ELF.
 
 ---
 
@@ -203,7 +195,7 @@ gh api repos/fabiangold/ps5-1442-payloads/releases/latest --jq '.assets[] | "\(.
 
 **Requirements:** jailbroken PS5 on 14.42 with a payload loader and kstuff-ng / ElKerninoStuff (needed to launch fPKGs). Folder and exFAT-image titles additionally need ShadowMount+ (or a similar mounter that honours `mount.lnk` / `mount_img.lnk`) running, because the payload itself does not mount anything.
 
-**Limits:** no downloads or copying of game data; no PS4 packages, DLC or standalone patch packages (`gp`); no `.ffpkg` / UFS / PFS / compressed images; no signature bypass or PlayGo repair; no automatic rollback (restore the backup manually). The fPKG/M.2 path was verified on hardware (a restored title launched from the new rows); the folder/exFAT-image paths follow working reference installations and ShadowMount+ formats but were not yet run on hardware in v0.1.0.
+**Limits:** no downloads or copying of game data; no PS4 packages, DLC or standalone patch packages (`gp`); no `.ffpkg` / UFS / PFS / compressed images; no signature bypass or PlayGo repair; no automatic rollback (restore the backup manually). Hardware confirmation for each scenario requires a dated report that identifies the exact artifact.
 
 Full README, database layout and build instructions: <https://github.com/Maleficent-Fee-6131/ps5-db-restore>
 
@@ -213,9 +205,9 @@ Full README, database layout and build instructions: <https://github.com/Malefic
 |---|---|
 | [🇩🇪 Erstmals jailbreaken](docs/FIRST-TIME-JAILBREAK.md) | Essential payloads (kstuff, ShadowMountPlus, elfldr, Payload Manager, FTP, klogsrv, nanoDNS…) with links, recommended autoload order, sources, first apps |
 | [🇩🇪 ElNino / BreadJS Anleitung](docs/ELNINO-GUIDE.md) | DNS `45.56.67.85`, User's Guide, running the current ElNino chain on 14.42, local hosting, troubleshooting |
-| [✅ All 102 confirmed 14.42 ELFs](docs/CONFIRMED-14.42.md) | 46 patched here + 56 already upstream-capable + Orbit Store TV app / PS5 Library |
+| [Static survey inventory](docs/CONFIRMED-14.42.md) | 46 patched entries and 56 upstream entries classified by file inspection |
 | [🔍 256-ELF survey](docs/SURVEY.md) | Classification of all ELFs from 7 Payload Manager sources (66 patchable found) |
-| [📝 Changelog](CHANGELOG.md) · [📄 Source notes](SOURCE-NOTES.md) | Version history, upstream links, GPL-3.0 attribution |
+| [📝 Changelog](CHANGELOG.md) · [📄 Source notes](SOURCE-NOTES.md) | Version history and per-file upstream source and license evidence |
 
 ---
 
@@ -230,7 +222,7 @@ Works on ELFs **and** UFS/FFPKG images (e.g. `PPSA99177.ffpkg`). Verifies all op
 | Tool | Purpose |
 |---|---|
 | `tools/patch-1442.py` | Signature-verified 14.42 CRT patcher |
-| `tools/verify.sh` | SHA-256 + CRT signature verification |
+| `tools/verify.sh` | SHA-256 comparison and CRT marker inspection |
 | `tools/survey.py` | Classify ELFs as PATCHABLE / ALREADY_14.42 / OTHER_CRT |
 | `tools/auto-update.py` | Upstream sync & `payloads.json` regeneration |
 | `tools/make-banner.mjs` | Regenerate `assets/boot-flow.gif` (`@resvg/resvg-js` + `ffmpeg`) |
@@ -244,7 +236,7 @@ Works on ELFs **and** UFS/FFPKG images (e.g. `PPSA99177.ffpkg`). Verifies all op
 | `SIGILL`, `reason=0x4`, `rbx=00000000ffffffb2` | Unpatched old ELF → use a patched file from this repo |
 | Payload transfers, nothing starts | Check `elfldr` on port **9021** and kstuff-ng 14.42 profile |
 | Port already in use (`ftpsrv` 2121, `ps5-smbd` 445, store 34177) | Stop the old daemon first |
-| New upstream version not visible in Payload Manager | Press **Refresh** in Sources; check the [Actions tab](https://github.com/fabiangold/ps5-1442-payloads/actions) for the latest 6 h sync |
+| New upstream version not visible in Payload Manager | Automated publishing is paused. |
 | First time setting this up | Follow [FIRST-TIME-JAILBREAK.md](docs/FIRST-TIME-JAILBREAK.md) + [ELNINO-GUIDE.md](docs/ELNINO-GUIDE.md) |
 
 ---
@@ -258,12 +250,12 @@ Works on ELFs **and** UFS/FFPKG images (e.g. `PPSA99177.ffpkg`). Verifies all op
 ├── docs/                   FIRST-TIME-JAILBREAK.md, ELNINO-GUIDE.md,
 │                           CONFIRMED-14.42.md, SURVEY.md
 ├── payloads/               46 patched ELFs + bundled ps5-db-restore_v0.1.0.elf + SHA256SUMS
-├── payloads.json           Payload Manager source (auto-updated)
+├── payloads.json           Historical catalog metadata
 ├── tools/                  patch-1442.py, verify.sh, survey.py,
 │                           auto-update.py, make-banner.mjs
-└── .github/workflows/      auto-update.yml (6 h), release.yml (tag)
+└── .github/workflows/      paused publishing workflows and documentation checks
 ```
 
 ## 🙏 Credits & license
 
-Patched binaries are unmodified upstream applications except for the six `__kernel_init()` firmware-offset immediates documented above. Copyright stays with the respective upstream authors; upstream releases are GPL-3.0-or-later (see [SOURCE-NOTES.md](SOURCE-NOTES.md)). Kernel offsets from [ps5-payload-dev/sdk](https://github.com/ps5-payload-dev/sdk); jailbreak chain [BreadJS/elnino](https://github.com/BreadJS/elnino); kernel patches [Fenix46/kstuff-ng-14.xx](https://github.com/Fenix46/kstuff-ng-14.xx); upstream indices from the 7 public Payload Manager sources.
+Upstream authors retain their copyright. See [the artifact inventory](SOURCE-NOTES.md) for per-file source and license evidence and [LICENSE](LICENSE) for this repository’s license.
