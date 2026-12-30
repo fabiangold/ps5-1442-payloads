@@ -1,12 +1,12 @@
-name: Rebuild 14.42 payloads from upstream
+name: Rebuild tracked 14.42 payloads (manual)
 
+# Automated publishing is paused (see docs/MAINTENANCE.md). This workflow is
+# manual-only and rebuilds every tracked artifact from config/patch-list.json.
 on:
-  push:
-    tags:
-      - 'v*'
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   rebuild:
@@ -14,30 +14,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Download upstream mirror index
-        run: curl -fL -o payloads_v2.json https://itsplk.github.io/ps5-payloads-mirror/payloads_v2.json
-
-      - name: Download and patch all 10 supported payloads
+      - name: Download, verify and patch all tracked payloads
         run: |
           python3 - <<'PY'
           import hashlib, json, pathlib, subprocess, urllib.request
-          items = json.load(open('payloads_v2.json'))['payloads']
-          wanted = json.load(open('payloads.json'))['payloads']
-          by_file = {p['filename']: p for p in wanted}
+          cfg = json.loads(pathlib.Path('config/patch-list.json').read_text())
           out = pathlib.Path('payloads'); out.mkdir(exist_ok=True)
-          for it in items:
-              if it['filename'] not in by_file:
-                  continue
-              raw = urllib.request.urlopen(it['url'], timeout=120).read()
-              assert hashlib.sha256(raw).hexdigest() == it['checksum'], it['name']
-              src = pathlib.Path('upstream') / it['filename']
+          for item in cfg:
+              if item.get('blocks', 0) == 0:
+                  continue  # native upstream build, not CRT-patched
+              raw = urllib.request.urlopen(item['url'], timeout=120).read()
+              assert hashlib.sha256(raw).hexdigest() == item['upstream_checksum'], item['name']
+              src = pathlib.Path('.upstream') / item['filename']
               src.parent.mkdir(exist_ok=True); src.write_bytes(raw)
-              subprocess.run(['python3', 'tools/patch-1442.py', str(src), str(out / it['filename'])], check=True)
+              subprocess.run(['python3', 'tools/patch-1442.py', str(src), str(out / item['filename'])], check=True)
           PY
           (cd payloads && sha256sum *.elf > SHA256SUMS)
           bash tools/verify.sh
-
-      - name: Create GitHub Release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "${GITHUB_REF_NAME}" --generate-notes payloads/*.elf payloads/SHA256SUMS payloads.json tools/patch-1442.py tools/verify.sh

@@ -18,7 +18,7 @@
 | 7 | **klogsrv** | Systemprotokoll in Echtzeit auf Port **3232** (unverzichtbar bei Fehlern) | [itsPLK/ps5-payloads-mirror](https://github.com/itsPLK/ps5-payloads-mirror/releases/tag/payloads-mirror) (`klogsrv_v0.9.elf`) |
 | 8 | **nanoDNS** (optional) | DNS-Filter/Hosts für Browser-Hosts | [drakmor/nanoDNS](https://github.com/drakmor/nanoDNS) |
 | 9 | **Store / Downloader** (optional) | Apps & Spiele direkt auf der Konsole | [Orbit Store 14.42](https://github.com/fabiangold/orbit-14.xx/releases/latest) · [PS5 Library 0.7.39 (14.42)](https://github.com/deox1111/ps5-library) |
-| 10 | **Diese 14.42-Patch-Sammlung** | 46 gepatchte Payloads für FW 14.42 | [fabiangold/ps5-1442-payloads](https://github.com/fabiangold/ps5-1442-payloads) |
+| 10 | **Diese 14.42-Patch-Sammlung** | 46 CRT-gepatchte Payloads + 1 nativer Build (47 Artefakte) | [fabiangold/ps5-1442-payloads](https://github.com/fabiangold/ps5-1442-payloads) |
 
 ---
 
@@ -82,7 +82,7 @@ https://raw.githubusercontent.com/fabiangold/ps5-1442-payloads/main/payloads.jso
 
 Viele ältere ELFs (SDK ≤ v0.43) brechen auf 14.42 **vor `main()` mit `SIGILL`** ab (`rbx = 0xffffffb2`). Erkennungsmerkmal: Payload wird übertragen, aber kein Port öffnet sich, keine Meldung.
 
-**Lösung:** Nutze die [46 gepatchten Payloads](https://github.com/fabiangold/ps5-1442-payloads#all-46-patched-payloads) oder die [14.42-Orbit/Ps5-Library-Patches](https://github.com/fabiangold/orbit-14.xx/releases/latest). Die [Bestandsaufnahme mit 102 Einträgen](CONFIRMED-14.42.md) dokumentiert die Ergebnisse der statischen Prüfung.
+**Lösung:** Nutze die [47 Artefakten in dieser Repo](../README.md) oder die [14.42-Orbit/Ps5-Library-Patches](https://github.com/fabiangold/orbit-14.xx/releases/latest). Die [Bestandsaufnahme mit 102 Einträgen](CONFIRMED-14.42.md) dokumentiert die Ergebnisse der statischen Prüfung.
 
 ## Troubleshooting für Einsteiger
 
