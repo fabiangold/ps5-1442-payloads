@@ -14,7 +14,7 @@ available for each filename listed in [payloads.json](payloads.json).
 - **Recorded origin** identifies the repository or host cited in the local
   record; in some cases this is a mirror.
 
-The third-party contribution `ps5-db-restore_v0.1.0.elf` is tracked as a native
+The third-party contribution `ps5-db-restore_v0.2.0.elf` is tracked as a native
 upstream build. See its row for the originating project and tagged source.
 
 ## Open evidence
@@ -54,7 +54,7 @@ license field open when no license notice can be established.
 | `poords4.elf` | `v0.3.0` | ItsBlurf/PoorDS4 | `v0.3.0` | [0b24afc3d266](https://github.com/ItsBlurf/PoorDS4/tree/0b24afc3d266585c8d4c7f954628531b884cda4a) | `GPL-3.0` | ItsBlurf/PoorDS4 |
 | `ps4mount_v0.8.0.elf` | `v0.8.0` | gasb07/ps4mount | `v0.8.0` | [b3bf9b9e1f7e](https://github.com/gasb07/ps4mount/tree/b3bf9b9e1f7e77bd2158006bd1e50d8a3751d6ba) | `GPL-3.0` | itsPLK/ps5-payloads-mirror |
 | `ps5-app-dumper_v2.10.elf` | `v2.10` | EchoStretch/ps5-app-dumper | `v2.10` | [a86754c41dab](https://github.com/EchoStretch/ps5-app-dumper/tree/a86754c41dabc5526383b9d0dd67f03f99e6c654) | Open | itsPLK/ps5-payloads-mirror |
-| `ps5-db-restore_v0.1.0.elf` | `v0.1.0` | Maleficent-Fee-6131/ps5-db-restore | `v0.1.0` | [2b09703e1928](https://github.com/Maleficent-Fee-6131/ps5-db-restore/tree/2b09703e19289d375e4c3c8b923709c86aadce11) | [GPL-3.0-only](https://github.com/Maleficent-Fee-6131/ps5-db-restore/blob/2b09703e19289d375e4c3c8b923709c86aadce11/LICENSE) | Maleficent-Fee-6131/ps5-db-restore |
+| `ps5-db-restore_v0.2.0.elf` | `v0.2.0` | Maleficent-Fee-6131/ps5-db-restore | `v0.2.0` | [deb0915b7116](https://github.com/Maleficent-Fee-6131/ps5-db-restore/tree/deb0915b7116395674c497f8a038b17a45df7563) | [GPL-3.0-only](https://github.com/Maleficent-Fee-6131/ps5-db-restore/blob/deb0915b7116395674c497f8a038b17a45df7563/LICENSE) | Maleficent-Fee-6131/ps5-db-restore |
 | `ps5-discord-rpc_v2.elf` | `v2` | itsthepoopooman/ps5-discord-rpc | `v2` | [ca19f7ff3e00](https://github.com/itsthepoopooman/ps5-discord-rpc/tree/ca19f7ff3e0096c56b6e37c722cca6fbb18a24b6) | Open | PSPackForge/ps5-payload-repo |
 | `ps5-disk-space-analyzer_v1.6.2.elf` | `v1.6.2` | igorwojda/ps5-disk-space-analyzer | `v1.6.2` | [83963c6de5ac](https://github.com/igorwojda/ps5-disk-space-analyzer/tree/83963c6de5ac180a8362e7bbba93d3e4d67ec3ff) | `GPL-3.0` | itsPLK/ps5-payloads-mirror |
 | `ps5-dualsense-deadzone.elf` | `v0.1` | Iziman127/ps5-dualsense-deadzone | `v0.1` | [9492cdbf22ac](https://github.com/Iziman127/ps5-dualsense-deadzone/tree/9492cdbf22acf78357c9f0c97bdcf4f3188e7698) | `GPL-3.0` | Iziman127/ps5-dualsense-deadzone |
