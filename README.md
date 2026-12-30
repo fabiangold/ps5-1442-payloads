@@ -110,7 +110,7 @@ The offsets come from `ps5-payload-dev/sdk`, commit `dfcd88c5b30c6afd60a8ee771e4
 | ps5-60FPS | v1.0.0 | `fps60.elf` | [Download](payloads/fps60.elf) | `25d4014a25180eaf…` |
 | ps5-airplay | v0.1.2 | `airplay-installer.elf` | [Download](payloads/airplay-installer.elf) | `1c459d1328257a8e…` |
 | ps5-app-dumper | v2.10 | `ps5-app-dumper_v2.10.elf` | [Download](payloads/ps5-app-dumper_v2.10.elf) | `2ec6c4e7e0ee50b3…` |
-| ps5-db-restore | v0.1.0 | `ps5-db-restore_v0.1.0.elf` | [Download](payloads/ps5-db-restore_v0.1.0.elf) | `448d4ec186dc3d73…` |
+| ps5-db-restore | v0.2.0 | `ps5-db-restore_v0.2.0.elf` | [Download](payloads/ps5-db-restore_v0.2.0.elf) | `9745d1e731874ebe…` |
 | ps5-dualsense-deadzone | v0.1 | `ps5-dualsense-deadzone.elf` | [Download](payloads/ps5-dualsense-deadzone.elf) | `5def005e99a4fa59…` |
 | ps5-dualsense-overlay | v1.0.1 | `ps5-dualsense-overlay-v1.0.1.elf` | [Download](payloads/ps5-dualsense-overlay-v1.0.1.elf) | `1780afbb96aa53bd…` |
 | ps5-exporter | v0.3.2 | `ps5-exporter_v0.3.2.elf` | [Download](payloads/ps5-exporter_v0.3.2.elf) | `59945aefbbc206e7…` |
@@ -133,7 +133,7 @@ The offsets come from `ps5-payload-dev/sdk`, commit `dfcd88c5b30c6afd60a8ee771e4
 
 </details>
 
-The patches are minimal, signature-verified edits to the six `__kernel_init()` immediates; `ps5-db-restore_v0.1.0.elf` is a separate native 14.42 build (see [SOURCE-NOTES.md](SOURCE-NOTES.md)). Verify locally with `bash tools/verify.sh` (SHA-256 + `0x14420000` marker).
+The patches are minimal, signature-verified edits to the six `__kernel_init()` immediates; `ps5-db-restore_v0.2.0.elf` is a separate native 14.42 build (PS5 + PS4 game restore, see [SOURCE-NOTES.md](SOURCE-NOTES.md)). Verify locally with `bash tools/verify.sh` (SHA-256 + `0x14420000` marker).
 
 ## 📌 Release status & downloads
 

@@ -3,7 +3,7 @@
 ## Unreleased
 - Paused automated publishing and marked the current release as a historical snapshot. GitHub release immutability is enabled for future releases.
 - Clarified survey evidence, recorded source and license provenance per artifact, and revised the repository issue form and documentation checks.
-- Bundled third-party payload `ps5-db-restore` v0.1.0 by [Maleficent-Fee-6131](https://github.com/Maleficent-Fee-6131/ps5-db-restore): restores `app.db`/`appinfo.db` entries after a database rebuild for M.2 fPKGs, folder games and exFAT images (`payloads/ps5-db-restore_v0.1.0.elf`, `payloads.json`, release asset).
+- Bundled third-party payload `ps5-db-restore` v0.2.0 by [Maleficent-Fee-6131](https://github.com/Maleficent-Fee-6131/ps5-db-restore): restores `app.db`/`appinfo.db` entries after a factory reset or database rebuild for PS5 fPKGs on M.2, **PS4 fPKGs on M.2** (`CUSA#####/app.pkg`, `param.sfo`), folder games and exFAT images (`payloads/ps5-db-restore_v0.2.0.elf`, `payloads.json`).
 - `tools/verify.sh` also accepts the native 14.42 CRT check `cmp $0x14420000, %ebx` (`81 fb 00 00 42 14`) used by the bundled payload.
 
 ## v1.2-14.42
