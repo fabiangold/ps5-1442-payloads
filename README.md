@@ -110,7 +110,7 @@ The offsets come from `ps5-payload-dev/sdk`, commit `dfcd88c5b30c6afd60a8ee771e4
 | ps5-60FPS | v1.0.0 | `fps60.elf` | [Download](payloads/fps60.elf) | `25d4014a25180eaf…` |
 | ps5-airplay | v0.1.2 | `airplay-installer.elf` | [Download](payloads/airplay-installer.elf) | `1c459d1328257a8e…` |
 | ps5-app-dumper | v2.10 | `ps5-app-dumper_v2.10.elf` | [Download](payloads/ps5-app-dumper_v2.10.elf) | `2ec6c4e7e0ee50b3…` |
-| ps5-db-restore | v0.2.1 | `ps5-db-restore_v0.2.1.elf` | [Download](payloads/ps5-db-restore_v0.2.1.elf) | `8e419d0fdd55f618…` |
+| ps5-db-restore | v0.3.0 | `ps5-db-restore_v0.3.0.elf` | [Download](payloads/ps5-db-restore_v0.3.0.elf) | `b5bd77bf57f4dfef…` |
 | ps5-dualsense-deadzone | v0.1 | `ps5-dualsense-deadzone.elf` | [Download](payloads/ps5-dualsense-deadzone.elf) | `5def005e99a4fa59…` |
 | ps5-dualsense-overlay | v1.0.1 | `ps5-dualsense-overlay-v1.0.1.elf` | [Download](payloads/ps5-dualsense-overlay-v1.0.1.elf) | `1780afbb96aa53bd…` |
 | ps5-exporter | v0.3.2 | `ps5-exporter_v0.3.2.elf` | [Download](payloads/ps5-exporter_v0.3.2.elf) | `59945aefbbc206e7…` |
@@ -134,9 +134,9 @@ The offsets come from `ps5-payload-dev/sdk`, commit `dfcd88c5b30c6afd60a8ee771e4
 </details>
 
 <details>
-<summary><b>Bundled native payload: ps5-db-restore v0.2.1 - restore PS5 &amp; PS4 games from fPKG, folder and exFAT sources (click to expand)</b></summary>
+<summary><b>Bundled native payload: ps5-db-restore v0.3.0 - restore PS5 &amp; PS4 games from fPKG, folder and exFAT sources (click to expand)</b></summary>
 
-[`ps5-db-restore_v0.2.1.elf`](payloads/ps5-db-restore_v0.2.1.elf) - SHA-256 `8e419d0fdd55f6189c2d96b20f5ccdbd4613f70334a64477d4c648334c230c53` - GPL-3.0-only
+[`ps5-db-restore_v0.3.0.elf`](payloads/ps5-db-restore_v0.3.0.elf) - SHA-256 `b5bd77bf57f4dfef86b49908d696a18599e9652f4d6df09956238a50b52aa2de` - GPL-3.0-only
 
 `ps5-db-restore` by [Maleficent-Fee-6131](https://github.com/Maleficent-Fee-6131/ps5-db-restore) is a native 14.42 build (not a CRT patch). It puts games back into `app.db` / `appinfo.db` after a factory reset or database rebuild - nothing is downloaded or reinstalled.
 
@@ -147,15 +147,17 @@ The offsets come from `ps5-payload-dev/sdk`, commit `dfcd88c5b30c6afd60a8ee771e4
 | Folder game | folder with `sce_sys/param.json` + `eboot.bin` | folder-pattern rows + `mount.lnk` |
 | exFAT image | `*.exfat` with `sce_sys/param.json` | read directly (no mounting) + `mount.lnk` / `mount_img.lnk` |
 
-- **Safety:** backs up `app.db` + `appinfo.db` to `/data/ps5upload/dbcopy/backup-dbr-<epoch>/`, one transaction per title, `PRAGMA integrity_check`, idempotent (registered titles are skipped), optional allowlist `/data/ps5upload/ps5_db_restore_titles.txt`, run log `/data/ps5upload/dbcopy/dbr_last_run.log`.
+- **Database consistency (new in v0.3.0):** one shared SQLite transaction across `app.db` and `appinfo.db` per title, integrity checks on both databases before commit, rollback of both on failure; existing registrations without readable AppInfo rows are reported for manual review.
+- **Safety:** backs up `app.db` + `appinfo.db` to `/data/ps5upload/dbcopy/backup-dbr-<epoch>/`, idempotent (registered titles are skipped), strict allowlist `/data/ps5upload/ps5_db_restore_titles.txt` (missing file = all titles; empty, malformed or unreadable list stops the run), run log `/data/ps5upload/dbcopy/dbr_last_run.log`.
 - **Requirements:** jailbroken PS5 on 14.42 with kstuff-ng / ElKerninoStuff; folder and exFAT-image titles additionally need ShadowMount+ (or a similar mounter) running.
-- **Verified on hardware (FW 14.42):** PS5 fPKG (`PPSA21567`), PS4 fPKG (`CUSA09665`), folder game (`PPSA16527`) and exFAT image (`PPSA04159`) - each restored from scratch and launched.
-- **Limits:** PS4 only as M.2 fPKG (no PS4 folders or PS4 `.exfat` images); no DLC, updates or `.ffpkg`; no automatic rollback (restore the DB backup manually).
+- **Hardware-tested with v0.3.0 (FW 14.42):** normal scan with 49 registered titles, invalid allowlist rejection, folder game (`PPSA16527`) and exFAT image (`PPSA04159`) restoration, idempotent repeated execution, integrity checks on both databases. Earlier builds additionally verified PS4 fPKG (`CUSA09665`), PS5 fPKG (`PPSA21567`) and launching restored titles.
+- **Not yet tested on hardware with v0.3.0:** PS4/PS5 fPKG restoration, launching restored titles, missing-AppInfo handling.
+- **Limits:** PS4 only as M.2 fPKG (no PS4 folders or PS4 `.exfat` images); no DLC, updates or `.ffpkg`; rollback covers the database transaction only (staged files and earlier titles stay; restore the DB backup manually if needed).
 - **Docs, changelog, other releases:** <https://github.com/Maleficent-Fee-6131/ps5-db-restore> - see also [SOURCE-NOTES.md](SOURCE-NOTES.md)
 
 </details>
 
-The patches are minimal, signature-verified edits to the six `__kernel_init()` immediates; `ps5-db-restore_v0.2.1.elf` is a separate native 14.42 build (PS5 + PS4 game restore from fPKG, folder and exFAT sources, all hardware-verified, see [SOURCE-NOTES.md](SOURCE-NOTES.md)). Verify locally with `bash tools/verify.sh` (SHA-256 + `0x14420000` marker).
+The patches are minimal, signature-verified edits to the six `__kernel_init()` immediates; `ps5-db-restore_v0.3.0.elf` is a separate native 14.42 build (PS5 + PS4 game restore from fPKG, folder and exFAT sources, shared DB transaction with integrity checks, see [SOURCE-NOTES.md](SOURCE-NOTES.md)). Verify locally with `bash tools/verify.sh` (SHA-256 + `0x14420000` marker).
 
 ## 📌 Release status & downloads
 
