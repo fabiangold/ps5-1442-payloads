@@ -1,82 +1,83 @@
-# ElNino (BreadJS) auf PS5 14.42 ausführen
+# Running ElNino (BreadJS) on PS5 14.42
 
-**ElNino** ist die aktuelle WebKit-Jailbreak-Kette von **BreadJS, Ascend & GK1899** für die Firmware-Versionen **14.00, 14.10, 14.20, 14.22, 14.23, 14.40 und 14.42**. Sie startet `elfldr.elf` (Port **9021**) und öffnet damit die Möglichkeit, beliebige ELF-Payloads zu laden.
+**ElNino** is the current WebKit jailbreak chain by **BreadJS, Ascend & GK1899** for firmware **14.00, 14.10, 14.20, 14.22, 14.23, 14.40 and 14.42**. It launches `elfldr.elf` (port **9021**), which lets you load any ELF payload.
 
-- Projekt: [github.com/BreadJS/elnino](https://github.com/BreadJS/elnino)
-- Live-Seite: [breadjs.github.io/elnino/](https://breadjs.github.io/elnino/)
-- Lizenz: GPL-3.0
+- Project: [github.com/BreadJS/elnino](https://github.com/BreadJS/elnino)
+- Live page: [breadjs.github.io/elnino/](https://breadjs.github.io/elnino/)
+- License: GPL-3.0
 
 ---
 
-## Voraussetzungen
+## Requirements
 
-- PS5 auf **14.00–14.42** (14.42 vollständig unterstützt)
-- Internetverbindung (WLAN oder LAN)
-- Kein anderes Gerät nutzt dieselbe DNS-IP für etwas anderes
+- PS5 on **14.00–14.42** (14.42 fully supported)
+- Internet connection (Wi-Fi or LAN)
+- No other device relying on the same DNS IP
 
-## Schritt-für-Schritt (empfohlener Weg)
+## Step-by-step (recommended method)
 
-1. **DNS setzen**
+1. **Set the DNS**
    - **Settings → Network → Set Up Internet Connection**
-   - Deine aktive Verbindung auswählen → **Custom** (oder bearbeiten)
+   - Select your active connection → **Custom** (or edit it)
    - **DNS Settings → Manual**
    - **Primary DNS:** `45.56.67.85`
-   - **Secondary DNS:** leer lassen (`0.0.0.0` / nicht eintragen)
-   - Speichern und Verbindung testen.
+   - **Secondary DNS:** leave empty (`0.0.0.0` / do not enter anything)
+   - Save and test the connection.
 
-2. **User's Guide öffnen**
-   - **Settings → User's Guide and Health / Safety Information** (Symbol „Benutzerhandbuch“)
-   - Mit dem gesetzten DNS öffnet sich der PS5-Browser.
+2. **Open User's Guide**
+   - **Settings → User's Guide and Health / Safety Information** (the user manual icon)
+   - With the DNS set, this opens the PS5 browser.
 
-3. **ElNino-Seite aufrufen**
-   - Adressleiste: **`https://breadjs.github.io/elnino/`**
-   - Die Kette startet **automatisch**. Im **Logs**-Panel siehst du jeden Schritt live.
-   - Zum Schluss läuft `elfldr` als Hintergrund-Daemon auf **Port 9021**.
+3. **Visit the ElNino page**
+   - Address bar: **`https://breadjs.github.io/elnino/`**
+   - The chain starts **automatically**. Every step appears live in the **Logs** panel.
+   - When finished, `elfldr` runs as a background daemon on **port 9021**.
 
-4. **Erfolg prüfen**
-   - Auf deinem PC/Handy: `nc -z <ps5-ip> 9021` → `succeeded`
-   - Im Payload Manager: Gerät wird erkannt, Payloads können geladen werden.
+4. **Verify success**
+   - From your PC/phone: `nc -z <ps5-ip> 9021` → `succeeded`
+   - In Payload Manager: the console is detected and you can load payloads.
 
-5. **DNS danach?**
-   - Der DNS-Eintrag kann für die tägliche Nutzung bleiben oder auf „Automatic“ zurückgesetzt werden – `elfldr` läuft weiter, bis die Konsole neu startet.Nach einem Reboot musst du die Schritte 2–3 wiederholen (oder einen Autoloader nutzen).
+5. **DNS afterwards?**
+   - You can keep the DNS entry for daily use or switch back to **Automatic** — `elfldr` keeps running until the console restarts. After a reboot you must repeat steps 2–3 (or use an autoloader).
 
-## ElNino lokal hosten (optional / offline)
+## Host ElNino locally (optional / offline)
 
-Im Repo liegt `start.sh` und `elfldr.elf` im Site-Root. Die Seite muss über **HTTPS** erreichbar sein (das PS5-WebKit verlangt HTTPS für den Exploit):
+The repository includes `start.sh` and `elfldr.elf` at the site root. The page must be served over **HTTPS** (PS5 WebKit requires HTTPS for the exploit):
 
 ```sh
 git clone https://github.com/BreadJS/elnino.git
 cd elnino
-# Zertifikat für die lokale IP erzeugen und start.sh entsprechend aufrufen
+# Create a certificate for your local IP and adapt/start start.sh
 bash start.sh
 ```
 
-Im PS5-Browser dann `https://<deine-pc-ip>:<port>/` öffnen. Wichtig: `elfldr.elf` muss im **Root** des Webservers liegen.
+Then open `https://<your-pc-ip>:<port>/` in the PS5 browser. Important: `elfldr.elf` must be at the **root** of the web server.
 
-## Direkt nach dem Jailbreak (essenzielle Reihenfolge)
+## What to do right after the jailbreak (essential order)
 
 ```text
 ElNino (elfldr :9021)
-  └─> kstuff-ng / ElKerninoStuff 14.xx   (Kernel-Patches für 14.42)
-       └─> Payload Manager v0.6.6        (Web-UI :8084, Autoload, Sources)
-            ├─> ShadowMountPlus          (/data/homebrew mounten, API :10101)
+  └─> kstuff-ng / ElKerninoStuff 14.xx   (kernel patches for 14.42)
+       └─> Payload Manager v0.6.6        (web UI :8084, autoload, sources)
+            ├─> ShadowMountPlus          (mount /data/homebrew, API :10101)
             ├─> ftpsrv / zftpd           (FTP :2121)
-            ├─> klogsrv                  (Logs :3232)
-            └─> 14.42-Payloads aus dieser Repo
+            ├─> klogsrv                  (logs :3232)
+            └─> 14.42-patched payloads from this archive
 ```
 
-Details und Download-Links: **[FIRST-TIME-JAILBREAK.md](FIRST-TIME-JAILBREAK.md)**
+Details and download links: **[FIRST-TIME-JAILBREAK.md](FIRST-TIME-JAILBREAK.md)**
 
-## Häufige Probleme
+## Common problems
 
-| Symptom | Ursache / Fix |
+| Symptom | Cause / fix |
 |---|---|
-| Browser öffnet sich nicht aus User's Guide | DNS `45.56.67.85` Primary, Secondary **leer**, Verbindung neu herstellen |
-| Seite lädt, Logs bleiben leer | HTTPS/Internet prüfen; exakt `https://breadjs.github.io/elnino/` aufrufen; Cache löschen |
-| „Connection refused“ auf 9021 | ElNino-Kette nicht bis zum Ende gelaufen → erneut ausführen; prüfen ob anderer Dienst Port 9021 belegt |
-| FPKG/App installiert sich nicht | `kstuff-ng 14.xx` vor ShadowMountPlus laden; auf „FPKG patch installed successfully“ warten |
-| Nach Reboot alles weg | Normal: Jailbreak muss erneut ausgeführt werden; Autoload im Payload Manager einrichten |
+| Browser does not open from User's Guide | Set DNS `45.56.67.85` as Primary, leave Secondary **empty**, save and reconnect |
+| Page loads but logs stay empty | Check HTTPS/internet; enter `https://breadjs.github.io/elnino/` exactly; clear cache |
+| "Connection refused" on 9021 | ElNino chain did not finish → run it again; check whether another service holds port 9021 |
+| Payloads crash with `SIGILL` / `rbx=00000000ffffffb2` | Old SDK ELF (≤ v0.43) → use a [patched 14.42 payload](../README.md) |
+| FPKG/app will not install | Load `kstuff-ng 14.xx` before ShadowMountPlus; wait for "FPKG patch installed successfully" |
+| Everything is gone after reboot | Expected: run the jailbreak again; configure autoload in Payload Manager |
 
 ## Credits
 
-**BreadJS, Ascend & GK1899** — ElNino; **SSN (Jaden Miller)** — Userland R/W; **TFujiwara** — GLM 5.3; **n13ldo** — 14.00-Fixes; **siddhi ^^** — 14.40/14.42-Support. Siehe [BreadJS/elnino](https://github.com/BreadJS/elnino).
+**BreadJS, Ascend & GK1899** — ElNino; **SSN (Jaden Miller)** — userland R/W; **TFujiwara** — GLM 5.3; **n13ldo** — 14.00 fixes; **siddhi ^^** — 14.40/14.42 support. See [BreadJS/elnino](https://github.com/BreadJS/elnino).

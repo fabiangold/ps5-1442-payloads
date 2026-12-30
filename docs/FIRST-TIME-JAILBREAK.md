@@ -1,105 +1,105 @@
-# Erstmals jailbreaken? — Essenzielle Payloads & Schritt-für-Schritt
+# First time jailbreaking? — Essential payloads & step-by-step
 
-> **Deutsch** · Für PS5 mit Firmware **14.00–14.42** (ElNino/BreadJS).
-> Nur auf deiner eigenen Konsole anwenden. Homebrew kann Sandbox-Grenzen verlassen; sichere vorher deine Daten und accounts.
+> **English** · For PS5 on firmware **14.00–14.42** (ElNino/BreadJS).
+> Only use this on your own console. Homebrew can leave sandbox boundaries; back up your data before you start.
 
 ---
 
-## Überblick: Was brauche ich überhaupt?
+## Overview: what do you actually need?
 
-| # | Komponente | Wofür | Link |
+| # | Component | Why you need it | Link |
 |---|---|---|---|
-| 1 | **ElNino (BreadJS)** | Jailbreak-Kette + `elfldr` auf Port **9021** | [BreadJS/elnino](https://github.com/BreadJS/elnino) · [breadjs.github.io/elnino](https://breadjs.github.io/elnino/) |
-| 2 | **kstuff-ng / ElKerninoStuff 14.xx** | Kernel-Patches, FPKG/PS4-Support, **zwingend für 14.42** | [Fenix46/kstuff-ng-14.xx](https://github.com/Fenix46/kstuff-ng-14.xx/releases/latest) |
-| 3 | **Payload Manager v0.6.6** (PLK) | Web-Dashboard (Port **8084**), Payloads hochladen & autoloaden | [itsPLK/ps5-payload-manager](https://github.com/itsPLK/ps5-payload-manager) |
-| 4 | **ShadowMountPlus** | Mountet `/data/homebrew/` & FFPKG-Images → Spiele/Apps im Home-Menü | [drakmor/ShadowMountPlus](https://github.com/drakmor/ShadowMountPlus) · Web-UI Port **10101** |
-| 5 | **elfldr** | Nimmt ELFs auf Port **9021** entgegen (kommt mit ElNino) | [ps5-payload-dev/elfldr](https://github.com/ps5-payload-dev/elfldr) |
-| 6 | **FTP-Server** (`ftpsrv` oder `zftpd`) | Dateien per FTP auf `/data/homebrew/` kopieren (Port **2121**) | [ps5-payload-dev/ftpsrv](https://github.com/ps5-payload-dev/ftpsrv) · [seregonwar/zftpd](https://github.com/seregonwar/zftpd) |
-| 7 | **klogsrv** | Systemprotokoll in Echtzeit auf Port **3232** (unverzichtbar bei Fehlern) | [itsPLK/ps5-payloads-mirror](https://github.com/itsPLK/ps5-payloads-mirror/releases/tag/payloads-mirror) (`klogsrv_v0.9.elf`) |
-| 8 | **nanoDNS** (optional) | DNS-Filter/Hosts für Browser-Hosts | [drakmor/nanoDNS](https://github.com/drakmor/nanoDNS) |
-| 9 | **Store / Downloader** (optional) | Apps & Spiele direkt auf der Konsole | [Orbit Store 14.42](https://github.com/fabiangold/orbit-14.xx/releases/latest) · [PS5 Library 0.7.39 (14.42)](https://github.com/deox1111/ps5-library) |
-| 10 | **Diese 14.42-Patch-Sammlung** | 46 CRT-gepatchte Payloads + 1 nativer Build (47 Artefakte) | [fabiangold/ps5-1442-payloads](https://github.com/fabiangold/ps5-1442-payloads) |
+| 1 | **ElNino (BreadJS)** | Jailbreak chain + `elfldr` on port **9021** | [BreadJS/elnino](https://github.com/BreadJS/elnino) · [breadjs.github.io/elnino](https://breadjs.github.io/elnino/) |
+| 2 | **kstuff-ng / ElKerninoStuff 14.xx** | Kernel patches, FPKG/PS4 support, **mandatory on 14.42** | [Fenix46/kstuff-ng-14.xx](https://github.com/Fenix46/kstuff-ng-14.xx/releases/latest) |
+| 3 | **Payload Manager v0.6.6** (PLK) | Web dashboard (port **8084**), upload payloads and configure autoload | [itsPLK/ps5-payload-manager](https://github.com/itsPLK/ps5-payload-manager) |
+| 4 | **ShadowMountPlus** | Mounts `/data/homebrew/` & FFPKG images → apps/games on the home screen | [drakmor/ShadowMountPlus](https://github.com/drakmor/ShadowMountPlus) · Web UI port **10101** |
+| 5 | **elfldr** | Accepts ELF payloads on port **9021** (ships with ElNino) | [ps5-payload-dev/elfldr](https://github.com/ps5-payload-dev/elfldr) |
+| 6 | **FTP server** (`ftpsrv` or `zftpd`) | Copy files to `/data/homebrew/` over FTP (port **2121**) | [ps5-payload-dev/ftpsrv](https://github.com/ps5-payload-dev/ftpsrv) · [seregonwar/zftpd](https://github.com/seregonwar/zftpd) |
+| 7 | **klogsrv** | Live system log on port **3232** (essential when something fails) | [itsPLK/ps5-payloads-mirror](https://github.com/itsPLK/ps5-payloads-mirror/releases/tag/payloads-mirror) (`klogsrv_v0.9.elf`) |
+| 8 | **nanoDNS** (optional) | DNS filter / hosts for browser-based hosts | [drakmor/nanoDNS](https://github.com/drakmor/nanoDNS) |
+| 9 | **Store / Downloader** (optional) | Apps & games directly on the console | [Orbit Store 14.42](https://github.com/fabiangold/orbit-14.xx/releases/latest) · [PS5 Library 0.7.39 (14.42)](https://github.com/deox1111/ps5-library) |
+| 10 | **This 14.42 patch archive** | 46 CRT-patched payloads + 1 separately contributed native build (47 artifacts) | [fabiangold/ps5-1442-payloads](../README.md) |
 
 ---
 
-## Schritt 1 — ElNino-Jailbreak ausführen
+## Step 1 — Run the ElNino jailbreak
 
-Ausführliche Schritte: **[docs/ELNINO-GUIDE.md](ELNINO-GUIDE.md)**
+Detailed steps: **[docs/ELNINO-GUIDE.md](ELNINO-GUIDE.md)**
 
-Kurzfassung:
-1. **Settings → Network → Set Up Internet Connection** → Verbindung bearbeiten → **Primary DNS: `45.56.67.85`**, Secondary leer lassen.
-2. **Settings → User's Guide** öffnen (mit diesem DNS startet der Browser).
-3. **`https://breadjs.github.io/elnino/`** eingeben — die Kette läuft automatisch, Fortschritt im **Logs**-Panel.
-4. Danach läuft `elfldr` auf Port **9021** (prüfbar mit `nc -z <ps5-ip> 9021`).
+Short version:
+1. **Settings → Network → Set Up Internet Connection** → edit your connection → **Primary DNS: `45.56.67.85`**, leave Secondary empty.
+2. Open **Settings → User's Guide** (with this DNS, the browser opens).
+3. Go to **`https://breadjs.github.io/elnino/`** — the chain runs automatically; watch the **Logs** panel.
+4. `elfldr` now runs on port **9021** (check with `nc -z <ps5-ip> 9021`).
 
-## Schritt 2 — Kernel-Patches & Loader laden
+## Step 2 — Load kernel patches & loader
 
-1. **ElKerninoStuff / kstuff-ng 14.xx** (aktuell **0.1.6+**) laden — auf **14.42 zwingend**, sonst funktionieren keine FPKGs/App-Patches.
+1. Load **ElKerninoStuff / kstuff-ng 14.xx** (currently **0.1.6+**) — **required on 14.42**, otherwise FPKG/app patches will not work.
    - Download: [Fenix46/kstuff-ng-14.xx Releases](https://github.com/Fenix46/kstuff-ng-14.xx/releases/latest) (`kstuff.elf`)
-   - Warten bis „FPKG patch installed successfully“ (beim ersten Boot dauert es ~20–60 s).
-2. **Payload Manager v0.6.6** (`pldmgr.elf`) starten → Web-UI auf `http://<ps5-ip>:8084`.
-3. **ShadowMountPlus** laden → Web-UI/API auf Port **10101**, scannt `/data/homebrew/` automatisch alle 15 s.
-4. **FTP-Server** (`ftpsrv` oder `zftpd`) laden → Port **2121**, Login meist anonym (`anonymous` / beliebiges Passwort).
-5. **klogsrv** laden → Port **3232** für Live-Logs.
+   - Wait for "FPKG patch installed successfully" (first boot takes ~20–60 s).
+2. Launch **Payload Manager v0.6.6** (`pldmgr.elf`) → web UI at `http://<ps5-ip>:8084`.
+3. Load **ShadowMountPlus** → web UI/API on port **10101**; scans `/data/homebrew/` every 15 s.
+4. Load an **FTP server** (`ftpsrv` or `zftpd`) → port **2121**, login is usually anonymous (`anonymous` / any password).
+5. Load **klogsrv** → port **3232** for live logs.
 
-## Schritt 3 — Autoload einrichten (empfohlene Reihenfolge)
+## Step 3 — Configure autoload (recommended order)
 
-Im Payload Manager unter **Autoload** diese Reihenfolge setzen (so läuft nach jedem Jailbreak alles automatisch):
+In Payload Manager under **Autoload**, set this order so everything starts automatically after each jailbreak:
 
 ```text
 1. kstuff (ElKerninoStuff 14.xx)
 2. ShadowMountPlus
-3. elfldr / nexHEN (falls für deine Kette nötig)
+3. elfldr / nexHEN (if needed for your chain)
 4. nanoDNS (optional)
 5. ftpsrv / zftpd (optional)
 6. klogsrv (optional)
-7. Dein Store/Downloader (Orbit Store 14.42 oder PS5 Library)
+7. Your store/downloader (Orbit Store 14.42 or PS5 Library)
 ```
 
-> Erst `kstuff`, **dann** ShadowMountPlus – umgekehrt kann FPKG-Patches verpassen.
+> Load `kstuff` **first**, then `ShadowMountPlus` — the reverse order can miss FPKG patches.
 
-## Schritt 4 — Payload-Manager-Quellen hinzufügen
+## Step 4 — Add Payload Manager sources
 
-**Settings → Manage Sources → Add Source** (eine URL pro Zeile):
+**Settings → Manage Sources → Add Source** (one URL per line):
 
 ```text
 https://itsplk.github.io/ps5-payloads-mirror/payloads_v2.json
 https://raw.githubusercontent.com/fabiangold/ps5-1442-payloads/main/payloads.json
 ```
 
-- Die **Official Repository**-Quelle liefert aktuelle Basis-Payloads (viele davon sind bereits 14.42-fähig).
-- Die automatische Veröffentlichung ist pausiert. Der bestehende Release ist ein historischer Stand.
+- **Official Repository** provides current base payloads (many already support 14.42).
+- Our source provides **46 payloads patched for 14.42** plus 1 native build; automated publishing is currently paused (see [MAINTENANCE.md](../docs/MAINTENANCE.md)).
 
-## Schritt 5 — Erste Apps installieren
+## Step 5 — Install your first apps
 
-1. Per FTP (Port 2121) oder Payload Manager Datei-Manager:
-   - Homebrew-Ordner/Apps nach **`/data/homebrew/<TITLEID>/`** kopieren (z. B. `PPSA99177` für Orbit Store TV-App).
-   - FFPKG-Images ebenfalls nach `/data/homebrew/<TITLEID>.ffpkg`.
-2. ShadowMountPlus registriert sie automatisch → App erscheint im **Games**-Menü.
-3. Alternativ über den Payload Manager: Quelle öffnen → **Install** → **Launch**.
+1. Over FTP (port 2121) or the Payload Manager file manager:
+   - Copy homebrew folders to **`/data/homebrew/<TITLEID>/`** (e.g. `PPSA99177` for the Orbit Store TV app).
+   - FFPKG images go to `/data/homebrew/<TITLEID>.ffpkg`.
+2. ShadowMountPlus registers them automatically → the app appears in the **Games** row.
+3. Alternatively, open a source in Payload Manager → **Install** → **Launch**.
 
-## Schritt 6 — Für FW 14.42: gepatchte Payloads nutzen
+## Step 6 — On FW 14.42: use patched payloads
 
-Viele ältere ELFs (SDK ≤ v0.43) brechen auf 14.42 **vor `main()` mit `SIGILL`** ab (`rbx = 0xffffffb2`). Erkennungsmerkmal: Payload wird übertragen, aber kein Port öffnet sich, keine Meldung.
+Many older ELFs (SDK ≤ v0.43) crash **before `main()` with `SIGILL`** on 14.42 (`rbx = 0xffffffb2`). Symptom: the payload transfers, but no port opens and no notification appears.
 
-**Lösung:** Nutze die [47 Artefakten in dieser Repo](../README.md) oder die [14.42-Orbit/Ps5-Library-Patches](https://github.com/fabiangold/orbit-14.xx/releases/latest). Die [Bestandsaufnahme mit 102 Einträgen](CONFIRMED-14.42.md) dokumentiert die Ergebnisse der statischen Prüfung.
+**Solution:** Use the [46 patched payloads](https://github.com/fabiangold/ps5-1442-payloads) or the [14.42 Orbit Store / PS5 Library patches](https://github.com/fabiangold/orbit-14.xx/releases/latest). The [full list of 102 confirmed 14.42 ELFs](CONFIRMED-14.42.md) also shows which original payloads already support 14.42.
 
-## Troubleshooting für Einsteiger
+## Troubleshooting for beginners
 
-| Problem | Lösung |
+| Problem | Solution |
 |---|---|
-| Browser öffnet sich nicht über User's Guide | DNS `45.56.67.85` als **Primary**, Secondary **leer**; Verbindung speichern & neu verbinden |
-| Logs bleiben leer / Chain startet nicht | `https://breadjs.github.io/elnino/` exakt eingeben; HTTPS und Internetverbindung prüfen |
-| `SIGILL` / `reason=0x4` / `rbx=00000000ffffffb2` im klog | Ungepatchte alte ELF → gepatchte Version aus dieser Repo nutzen |
-| Port 9021 nicht erreichbar | ElNino erneut ausführen; `elfldr` muss als Daemon laufen |
-| App erscheint nicht im Home-Menü | ShadowMountPlus läuft? Datei in `/data/homebrew/`? 15 s Scan abwarten oder in der Web-UI **Rescan** drücken |
-| Port 34177 / 2121 / 8084 „connection refused“ | Entsprechenden Dienst (Store / FTP / Payload Manager) laden; prüfen ob ein anderer Dienst den Port hält |
-| Konsole hängt / PS-Taste reagiert nicht | 1–2 min warten; PS-Taste 5–10 s halten; kurzer Power-Druck (Ruhemodus); sonst Power ~7 s für Neustart |
+| Browser does not open from User's Guide | Set DNS `45.56.67.85` as **Primary**, leave Secondary **empty**; save and reconnect |
+| Logs stay empty / chain does not start | Enter `https://breadjs.github.io/elnino/` exactly; check HTTPS/internet; clear browser cache |
+| `SIGILL` / `reason=0x4` / `rbx=00000000ffffffb2` in klog | Old unpatched ELF → use a patched version from this archive |
+| Port 9021 not reachable | Run ElNino again; `elfldr` must run as a daemon |
+| App does not appear on the home screen | Is ShadowMountPlus running? File in `/data/homebrew/`? Wait 15 s or press **Rescan** in its web UI |
+| Port 34177 / 2121 / 8084 "connection refused" | Load the corresponding service (store / FTP / Payload Manager); check for port conflicts |
+| Console hangs / PS button unresponsive | Wait 1–2 min; hold PS button 5–10 s; short power press (Rest Mode); otherwise hold power ~7 s to force restart |
 
-## Weiterführende Links
+## Further reading
 
-- [ElNino BreadJS Anleitung (deutsch)](ELNINO-GUIDE.md)
-- [Alle 14.42-bestätigten Payloads](CONFIRMED-14.42.md)
-- [Umfrage aller 256 ELFs aus 7 Quellen](SURVEY.md)
+- [ElNino BreadJS guide (English)](ELNINO-GUIDE.md)
+- [All confirmed 14.42 payloads](CONFIRMED-14.42.md)
+- [Survey of all 256 ELFs from 7 sources](SURVEY.md)
 - [ElKerninoStuff / kstuff-ng 14.xx](https://github.com/Fenix46/kstuff-ng-14.xx)
 - [BreadJS/elnino](https://github.com/BreadJS/elnino)

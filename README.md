@@ -21,28 +21,28 @@
 
 | Goal | Guide |
 |---|---|
-| **Erstmals jailbreaken? Was sind die essenziellen Payloads?** | [🇩🇪 Erstmals jailbreaken: kstuff, ShadowMountPlus, elfldr & Co.](docs/FIRST-TIME-JAILBREAK.md) |
-| **ElNino / BreadJS auf FW 14.42 ausführen** | [🇩🇪 ElNino-Schritt-für-Schritt (DNS, User's Guide, Logs)](docs/ELNINO-GUIDE.md) |
-| **Alle bestätigten 14.42-ELFs nachschlagen** | [✅ Vollständige Inventarliste (102 ELFs)](docs/CONFIRMED-14.42.md) |
-| **Welche Payloads sind patchbar?** | [🔍 Umfrage aller 256 ELFs aus 7 Quellen](docs/SURVEY.md) |
-| **Dateien per FTP übertragen / Transfer prüfen** | [📂 FTP-Transfer-Status](docs/FTP-TRANSFER-STATUS.md) |
+| **First time jailbreaking? Which payloads are essential?** | [First-time jailbreak: kstuff, ShadowMountPlus, elfldr & more](docs/FIRST-TIME-JAILBREAK.md) |
+| **Run ElNino / BreadJS on FW 14.42** | [ElNino step-by-step (DNS, User's Guide, logs)](docs/ELNINO-GUIDE.md) |
+| **Look up all confirmed 14.42 ELFs** | [Full inventory (102 ELFs)](docs/CONFIRMED-14.42.md) |
+| **Find out which payloads are patchable** | [Survey of all 256 ELFs from 7 sources](docs/SURVEY.md) |
+| **Transfer files via FTP / check a transfer** | [FTP transfer status](docs/FTP-TRANSFER-STATUS.md) |
 
-## 🧩 Essenzielle Payloads (die Basis für FW 14.42)
+## 🧩 Essential payloads (the foundation for FW 14.42)
 
-| # | Komponente | Wofür | Projekt / Download |
+| # | Component | What it does | Project / Download |
 |---|---|---|---|
-| 1 | **ElNino (BreadJS)** | Jailbreak-Kette für 14.00–14.42, startet `elfldr` auf Port **9021** | [BreadJS/elnino](https://github.com/BreadJS/elnino) · [breadjs.github.io/elnino](https://breadjs.github.io/elnino/) |
-| 2 | **kstuff-ng / ElKerninoStuff 14.xx** | Kernel-Patches, FPKG/PS4-Support — **zwingend für 14.42** | [Fenix46/kstuff-ng-14.xx](https://github.com/Fenix46/kstuff-ng-14.xx/releases/latest) |
-| 3 | **Payload Manager v0.6.6** (PLK) | Web-Dashboard auf Port **8084**, Autoload & Source-Verwaltung | [itsPLK/ps5-payload-manager](https://github.com/itsPLK/ps5-payload-manager) |
-| 4 | **ShadowMountPlus** | Mountet `/data/homebrew/` und FFPKG-Images → Apps/Spiele im Games-Menü (API **10101**) | [drakmor/ShadowMountPlus](https://github.com/drakmor/ShadowMountPlus) |
-| 5 | **elfldr** | Nimmt ELF-Payloads auf Port **9021** entgegen (Teil von ElNino) | [ps5-payload-dev/elfldr](https://github.com/ps5-payload-dev/elfldr) |
-| 6 | **FTP-Server** (`ftpsrv` / `zftpd`) | Dateitransfer nach `/data/homebrew/` (Port **2121**) | [ps5-payload-dev/ftpsrv](https://github.com/ps5-payload-dev/ftpsrv) · [seregonwar/zftpd](https://github.com/seregonwar/zftpd) |
-| 7 | **klogsrv** | Live-Systemlog auf Port **3232** — unverzichtbar bei `SIGILL`/Fehlern | [klogsrv_v0.9.elf im PLK-Mirror](https://github.com/itsPLK/ps5-payloads-mirror/releases/tag/payloads-mirror) |
-| 8 | **nanoDNS** (optional) | DNS-Filter für Browser-Hosts | [drakmor/nanoDNS](https://github.com/drakmor/nanoDNS) |
-| 9 | **Store / Downloader** (optional) | Apps & Spiele direkt auf der Konsole | [Orbit Store 14.42](https://github.com/fabiangold/orbit-14.xx/releases/latest) · [PS5 Library 0.7.39 (14.42)](https://github.com/deox1111/ps5-library) |
+| 1 | **ElNino (BreadJS)** | WebKit jailbreak chain for 14.00–14.42; starts `elfldr` on port **9021** | [BreadJS/elnino](https://github.com/BreadJS/elnino) · [breadjs.github.io/elnino](https://breadjs.github.io/elnino/) |
+| 2 | **kstuff-ng / ElKerninoStuff 14.xx** | Kernel patches, FPKG/PS4 support — **required on 14.42** | [Fenix46/kstuff-ng-14.xx](https://github.com/Fenix46/kstuff-ng-14.xx/releases/latest) |
+| 3 | **Payload Manager v0.6.6** (PLK) | Web dashboard on port **8084**, autoload and source management | [itsPLK/ps5-payload-manager](https://github.com/itsPLK/ps5-payload-manager) |
+| 4 | **ShadowMountPlus** | Mounts `/data/homebrew/` and FFPKG images → apps/games in the Games row (API **10101**) | [drakmor/ShadowMountPlus](https://github.com/drakmor/ShadowMountPlus) |
+| 5 | **elfldr** | Receives ELF payloads on port **9021** (included with ElNino) | [ps5-payload-dev/elfldr](https://github.com/ps5-payload-dev/elfldr) |
+| 6 | **FTP server** (`ftpsrv` / `zftpd`) | Transfer files to `/data/homebrew/` (port **2121**) | [ps5-payload-dev/ftpsrv](https://github.com/ps5-payload-dev/ftpsrv) · [seregonwar/zftpd](https://github.com/seregonwar/zftpd) |
+| 7 | **klogsrv** | Live system log on port **3232** — essential for diagnosing `SIGILL`/errors | [klogsrv_v0.9.elf in the PLK mirror](https://github.com/itsPLK/ps5-payloads-mirror/releases/tag/payloads-mirror) |
+| 8 | **nanoDNS** (optional) | DNS filter for browser hosts | [drakmor/nanoDNS](https://github.com/drakmor/nanoDNS) |
+| 9 | **Store / Downloader** (optional) | Apps and games directly on the console | [Orbit Store 14.42](https://github.com/fabiangold/orbit-14.xx/releases/latest) · [PS5 Library 0.7.39 (14.42)](https://github.com/deox1111/ps5-library) |
 
-**Empfohlene Autoload-Reihenfolge:** `kstuff (14.xx)` → `ShadowMountPlus` → `elfldr / nexHEN` → `nanoDNS` → `ftpsrv` → `klogsrv` → Store/Downloader.  
-Ausführliche Einrichtung mit allen Links: **[docs/FIRST-TIME-JAILBREAK.md](docs/FIRST-TIME-JAILBREAK.md)** und **[docs/ELNINO-GUIDE.md](docs/ELNINO-GUIDE.md)**.
+**Recommended autoload order:** `kstuff (14.xx)` → `ShadowMountPlus` → `elfldr / nexHEN` → `nanoDNS` → `ftpsrv` → `klogsrv` → Store/Downloader.  
+For full setup steps with links, see **[docs/FIRST-TIME-JAILBREAK.md](docs/FIRST-TIME-JAILBREAK.md)** and **[docs/ELNINO-GUIDE.md](docs/ELNINO-GUIDE.md)**.
 
 ```mermaid
 flowchart LR
@@ -52,36 +52,36 @@ flowchart LR
   SM --> P["46 patched + 1 native<br/>14.42 payloads"]
 ```
 
-## 🔧 Warum alte ELFs auf 14.42 mit SIGILL abbrechen
+## 🔧 Why old ELFs crash with SIGILL on 14.42
 
 ```mermaid
 flowchart LR
   A["kernel_get_fw_version()<br/>0x14420000"] --> B__kernel_init()<br/>SDK &lt;= v0.43
-  B -->|"kein case"| C["default: -ENOSYS<br/>rbx = 0xffffffb2"]
+  B -->|"no case"| C["default: -ENOSYS<br/>rbx = 0xffffffb2"]
   C --> D["payload_terminate()<br/>ud2"]
-  D --> E["💥 SIGILL (4) vor main()"]
-  B -. "patch-1442.py<br/>oder SDK dfcd88c" .-> F["case 0x14420000<br/>14.42 Kernel-Offsets"]
-  F --> G["✅ main()<br/>Dienst startet"]
+  D --> E["💥 SIGILL (4) before main()"]
+  B -. "patch-1442.py<br/>or SDK dfcd88c" .-> F["case 0x14420000<br/>14.42 kernel offsets"]
+  F --> G["✅ main()<br/>service starts"]
 ```
 
-Die Offsets stammen aus `ps5-payload-dev/sdk`, Commit `dfcd88c5b30c6afd60a8ee771e46fef23e6a6aa0` (`case 0x14420000`), demselben Commit, mit dem ElKerninoStuff für 14.42 gebaut wird:
+The offsets come from `ps5-payload-dev/sdk`, commit `dfcd88c5b30c6afd60a8ee771e46fef23e6a6aa0` (`case 0x14420000`), the same SDK commit used by ElKerninoStuff for 14.42:
 
 | Symbol | 13.60 | 14.42 |
 |---|---|---|
-| Firmware-Maske | `0x13600000` | `0x14420000` |
+| Firmware mask | `0x13600000` | `0x14420000` |
 | `KERNEL_ADDRESS_TEXT_BASE` | `DATA_BASE - 0x0CC0000` | `DATA_BASE - 0x0CE0000` |
 | `KERNEL_ADDRESS_ALLPROC` | `+0x28C9E80` | `+0x28D9EA0` |
 | `KERNEL_ADDRESS_SECURITY_FLAGS` | `+0x0D9C064` | `+0x0DA4064` |
 | `KERNEL_ADDRESS_ROOTVNODE` | `+0x314B510` | `+0x315B510` |
 | `KERNEL_ADDRESS_BUS_DATA_DEVICES` | `+0x2098228` | `+0x20A8878` |
-| `VMSPACE_P_ROOT` / `VMSPACE_VM_PMAP` | `0x1d0` / `0x2e8` | unverändert |
+| `VMSPACE_P_ROOT` / `VMSPACE_VM_PMAP` | `0x1d0` / `0x2e8` | unchanged |
 
-## 📦 Alle 47 Artefakte
+## 📦 All 47 artifacts
 
 <details>
-<summary><b>Klicken zum Aufklappen: alle 47 Payloads mit Direkt-Download und SHA-256</b></summary>
+<summary><b>Click to expand: all 47 payloads with direct downloads and SHA-256 hashes</b></summary>
 
-| Payload | Version | Datei | Download | SHA-256 |
+| Payload | Version | File | Download | SHA-256 |
 |---|---|---|---|---|
 | Any-Pad-ps5 | v0.9.5-beta | `anypad-ps5-0.9.5-beta.elf` | [Download](payloads/anypad-ps5-0.9.5-beta.elf) | `c7fe6fd550bbec71…` |
 | AnyACE-PS5 | v0.9.3-beta | `anyace-ps5-0.9.3-beta.elf` | [Download](payloads/anyace-ps5-0.9.3-beta.elf) | `3bb894048f8fa566…` |
@@ -133,37 +133,37 @@ Die Offsets stammen aus `ps5-payload-dev/sdk`, Commit `dfcd88c5b30c6afd60a8ee771
 
 </details>
 
-Die Patches sind minimale, signaturgeprüfte Änderungen an den sechs `__kernel_init()`-Immediates; `ps5-db-restore_v0.1.0.elf` ist ein separater nativer 14.42-Build (siehe [SOURCE-NOTES.md](SOURCE-NOTES.md)). Prüfung lokal mit `bash tools/verify.sh` (SHA-256 + `0x14420000`-Signatur).
+The patches are minimal, signature-verified edits to the six `__kernel_init()` immediates; `ps5-db-restore_v0.1.0.elf` is a separate native 14.42 build (see [SOURCE-NOTES.md](SOURCE-NOTES.md)). Verify locally with `bash tools/verify.sh` (SHA-256 + `0x14420000` marker).
 
-## 📌 Release-Status & Downloads
+## 📌 Release status & downloads
 
-Automated publishing ist pausiert. [v1.0-14.42](https://github.com/fabiangold/ps5-1442-payloads/releases/tag/v1.0-14.42) ist ein **historischer Snapshot**; die aktuellsten tracking-konformen Dateien liegen immer in [`payloads/`](payloads/) auf `main` und in [`payloads.json`](payloads.json) (Payload-Manager-Quelle: `https://raw.githubusercontent.com/fabiangold/ps5-1442-payloads/main/payloads.json`). Siehe [docs/MAINTENANCE.md](docs/MAINTENANCE.md) für Branch- und Publishing-Regeln.
+Automated publishing is paused. [v1.0-14.42](https://github.com/fabiangold/ps5-1442-payloads/releases/tag/v1.0-14.42) is a **historical snapshot**; the latest tracked files always live in [`payloads/`](payloads/) on `main` and in [`payloads.json`](payloads.json) (Payload Manager source: `https://raw.githubusercontent.com/fabiangold/ps5-1442-payloads/main/payloads.json`). See [docs/MAINTENANCE.md](docs/MAINTENANCE.md) for branch and publishing rules.
 
-## 📚 Dokumentation
+## 📚 Documentation
 
-| Datei | Inhalt |
+| File | Contents |
 |---|---|
-| [FIRST-TIME-JAILBREAK.md](docs/FIRST-TIME-JAILBREAK.md) | 🇩🇪 Einsteiger-Anleitung: essenzielle Payloads mit Links, Autoload, Quellen, erste Apps, Troubleshooting |
-| [ELNINO-GUIDE.md](docs/ELNINO-GUIDE.md) | 🇩🇪 ElNino/BreadJS auf 14.42 ausführen (DNS `45.56.67.85`, User's Guide, lokales Hosting, Fehler) |
-| [CONFIRMED-14.42.md](docs/CONFIRMED-14.42.md) | Statisches Inventar: 46 gepatchte + 56 upstream-fähige ELFs (Survey 2026-12-29) |
-| [SURVEY.md](docs/SURVEY.md) | Klassifizierung von 256 ELFs aus 7 Payload-Manager-Quellen |
-| [FTP-TRANSFER-STATUS.md](docs/FTP-TRANSFER-STATUS.md) | Lokale/Remote-Dateigrößen per FTP vergleichen |
-| [SOURCE-NOTES.md](SOURCE-NOTES.md) · [CHANGELOG.md](CHANGELOG.md) · [MAINTENANCE.md](docs/MAINTENANCE.md) | Provenienz, Lizenzen, History, Wartung |
+| [FIRST-TIME-JAILBREAK.md](docs/FIRST-TIME-JAILBREAK.md) | Beginner guide: essential payloads with links, autoload order, sources, first apps, troubleshooting |
+| [ELNINO-GUIDE.md](docs/ELNINO-GUIDE.md) | Running ElNino/BreadJS on 14.42 (DNS `45.56.67.85`, User's Guide, local hosting, errors) |
+| [CONFIRMED-14.42.md](docs/CONFIRMED-14.42.md) | Static inventory: 46 patched + 56 upstream-capable ELFs (2026-12-29 survey) |
+| [SURVEY.md](docs/SURVEY.md) | Classification of 256 ELFs from 7 Payload Manager sources |
+| [FTP-TRANSFER-STATUS.md](docs/FTP-TRANSFER-STATUS.md) | Compare local and remote file sizes over FTP |
+| [SOURCE-NOTES.md](SOURCE-NOTES.md) · [CHANGELOG.md](CHANGELOG.md) · [MAINTENANCE.md](docs/MAINTENANCE.md) | Provenance, licenses, history, maintenance |
 
-## 🛠️ Werkzeuge
+## 🛠️ Tools
 
-`tools/patch-1442.py` (CRT-Patcher für ELF & FFPKG) · `tools/verify.sh` (Checksummen + Signatur) · `tools/survey.py` (Klassifizierung) · `tools/auto-update.py` (Upstream-Sync) · `tools/check-docs.py` (Dokumentations-CI) · `tools/ftp-transfer-status.py` · `tools/make-banner.mjs` (GIF-Generator, `@resvg/resvg-js` + `ffmpeg`).
+`tools/patch-1442.py` (CRT patcher for ELF & FFPKG) · `tools/verify.sh` (checksums + signature) · `tools/survey.py` (classification) · `tools/auto-update.py` (upstream sync) · `tools/check-docs.py` (documentation CI) · `tools/ftp-transfer-status.py` · `tools/make-banner.mjs` (GIF generator, `@resvg/resvg-js` + `ffmpeg`).
 
 ## 🆘 Troubleshooting
 
-| Symptom | Lösung |
+| Symptom | Fix |
 |---|---|
-| `SIGILL`, `reason=0x4`, `rbx=00000000ffffffb2` | Ungepatchte alte ELF → gepatchte Datei aus `payloads/` verwenden |
-| Port 9021 nicht erreichbar | ElNino erneut ausführen; `elfldr` muss laufen |
-| App erscheint nicht im Games-Menü | `ShadowMountPlus` läuft? Datei in `/data/homebrew/`? 15 s Scan abwarten |
-| Port 34177 / 2121 / 8084 belegt | Alten Dienst stoppen, dann Patched-Payload starten |
-| Dokumentations-CI meldet Fehler | `python tools/check-docs.py` und `cspell` lokal ausführen (siehe [MAINTENANCE.md](docs/MAINTENANCE.md)) |
+| `SIGILL`, `reason=0x4`, `rbx=00000000ffffffb2` | An unpatched old ELF was launched → use a patched file from `payloads/` |
+| Port 9021 unreachable | Run ElNino again; `elfldr` must be running |
+| App does not appear in the Games row | Is `ShadowMountPlus` running? File in `/data/homebrew/`? Wait 15 s for the scan |
+| Port 34177 / 2121 / 8084 already in use | Stop the old daemon, then launch the patched payload |
+| Documentation CI reports an error | Run `python tools/check-docs.py` and `cspell` locally (see [MAINTENANCE.md](docs/MAINTENANCE.md)) |
 
-## 🙏 Credits & Lizenz
+## 🙏 Credits & license
 
-Die Binaries sind unveränderte Upstream-Anwendungen bis auf die sechs dokumentierten `__kernel_init()`-Offset-Immediates; Urheberrecht und Lizenzen bleiben bei den jeweiligen Projekten ([SOURCE-NOTES.md](SOURCE-NOTES.md), [LICENSE](LICENSE)). Kernel-Offsets: [ps5-payload-dev/sdk](https://github.com/ps5-payload-dev/sdk) · Jailbreak: [BreadJS/elnino](https://github.com/BreadJS/elnino) · Kernel-Patches: [Fenix46/kstuff-ng-14.xx](https://github.com/Fenix46/kstuff-ng-14.xx).
+The binaries are unmodified upstream applications except for the six documented `__kernel_init()` offset immediates; copyright and licenses remain with their respective projects ([SOURCE-NOTES.md](SOURCE-NOTES.md), [LICENSE](LICENSE)). Kernel offsets: [ps5-payload-dev/sdk](https://github.com/ps5-payload-dev/sdk) · Jailbreak: [BreadJS/elnino](https://github.com/BreadJS/elnino) · Kernel patches: [Fenix46/kstuff-ng-14.xx](https://github.com/Fenix46/kstuff-ng-14.xx).
