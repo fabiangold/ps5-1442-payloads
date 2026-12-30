@@ -273,12 +273,12 @@
     },
     {
       "name": "ps5-db-restore (14.42)",
-      "filename": "ps5-db-restore_v0.2.0.elf",
-      "url": "https://raw.githubusercontent.com/fabiangold/ps5-1442-payloads/main/payloads/ps5-db-restore_v0.2.0.elf",
-      "description": "Patched for PS5 FW 14.42 (upstream v0.2.0): Restores missing app.db/appinfo.db entries after a factory reset or database rebuild: PS5 fPKG games on M.2 (/mnt/ext1/user/app/<TITLE>/app.pkg), PS4 fPKG games on M.2 (CUSA#####/app.pkg, param.sfo), folder games and exFAT images - metadata extraction, correct M.2-package, PS4-package or folder DB rows, backups, transactions. Docs & source: https://github.com/Maleficent-Fee-6131/ps5-db-restore",
-      "version": "v0.2.0-14.42",
+      "filename": "ps5-db-restore_v0.2.1.elf",
+      "url": "https://raw.githubusercontent.com/fabiangold/ps5-1442-payloads/main/payloads/ps5-db-restore_v0.2.1.elf",
+      "description": "Patched for PS5 FW 14.42 (upstream v0.2.1): Restores missing app.db/appinfo.db entries after a factory reset or database rebuild: PS5 fPKG games on M.2 (/mnt/ext1/user/app/<TITLE>/app.pkg), PS4 fPKG games on M.2 (CUSA#####/app.pkg, param.sfo), folder games and exFAT images - metadata extraction, correct M.2-package, PS4-package or folder DB rows, backups, transactions. All four paths verified on hardware. Docs & source: https://github.com/Maleficent-Fee-6131/ps5-db-restore",
+      "version": "v0.2.1-14.42",
       "category": "System & Jailbreak",
-      "checksum": "9745d1e731874ebe0e1188f522cd437fcfe666a91c5e4314b25c070409cee5ec",
+      "checksum": "8e419d0fdd55f6189c2d96b20f5ccdbd4613f70334a64477d4c648334c230c53",
       "receiveProtocol": 1
     },
     {
