@@ -1,9 +1,14 @@
-name: Auto-update patched payloads from upstream
+name: Check upstream updates (manual)
 
+# Automated publishing is paused (see docs/MAINTENANCE.md). Run manually to
+# inspect/sync payloads; Release assets are only touched when explicitly requested.
 on:
-  schedule:
-    - cron: '0 */6 * * *'
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: 'Also sync assets into the historical Release v1.0-14.42'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -36,16 +41,17 @@ jobs:
           fi
 
       - name: Sync Release download buttons with main
-        if: steps.commit.outputs.changed == 'true'
+        if: steps.commit.outputs.changed == 'true' && inputs.publish_release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="v1.0-14.42"
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "PS5 14.42 Patched Payloads" --generate-notes
-          # Remove assets that no longer exist in payloads/ so buttons never point to stale files
-          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}/assets" --jq '.[].name' | while read -r name; do
-            case "$name" in
-              *.elf|SHA256SUMS) [ -f "payloads/$name" ] || gh api -X DELETE "repos/${GITHUB_REPOSITORY}/releases/assets/$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}/assets" --jq --arg n "$name" '.[] | select(.name==$n) | .id')" >/dev/null ;;
-            esac
-          done
+          # Delete stale .elf / SHA256SUMS assets that no longer exist in payloads/
+          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}/assets" --jq '.[] | [.id, .name] | @tsv' |
+            while IFS=$'\t' read -r id name; do
+              case "$name" in
+                *.elf|SHA256SUMS) [ -f "payloads/$name" ] || gh api -X DELETE "repos/${GITHUB_REPOSITORY}/releases/assets/${id}" >/dev/null ;;
+              esac
+            done
           gh release upload "$TAG" payloads/*.elf payloads/SHA256SUMS payloads.json tools/patch-1442.py tools/verify.sh tools/auto-update.py --clobber

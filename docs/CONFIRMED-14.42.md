@@ -3,7 +3,7 @@
 The **2026-12-29** survey classified files by binary inspection. The inventory
 records 46 patched entries and 56 upstream entries. Runtime compatibility for
 individual files is unconfirmed unless a dated hardware-test report identifies
-the exact version and scenario. See [the survey notes](SURVEY.md) and
+the exact version and scenario. The separate native build `ps5-db-restore_v0.1.0.elf` brings the catalog to 47 artifacts; see [artifact provenance](../SOURCE-NOTES.md). See [the survey notes](SURVEY.md) and
 [artifact provenance](../SOURCE-NOTES.md) for the recorded evidence.
 
 ## Patched by this repository (46)
