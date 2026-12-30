@@ -133,6 +133,28 @@ The offsets come from `ps5-payload-dev/sdk`, commit `dfcd88c5b30c6afd60a8ee771e4
 
 </details>
 
+<details>
+<summary><b>Bundled native payload: ps5-db-restore v0.2.1 - restore PS5 &amp; PS4 games from fPKG, folder and exFAT sources (click to expand)</b></summary>
+
+[`ps5-db-restore_v0.2.1.elf`](payloads/ps5-db-restore_v0.2.1.elf) - SHA-256 `8e419d0fdd55f6189c2d96b20f5ccdbd4613f70334a64477d4c648334c230c53` - GPL-3.0-only
+
+`ps5-db-restore` by [Maleficent-Fee-6131](https://github.com/Maleficent-Fee-6131/ps5-db-restore) is a native 14.42 build (not a CRT patch). It puts games back into `app.db` / `appinfo.db` after a factory reset or database rebuild - nothing is downloaded or reinstalled.
+
+| Source | Where it is found | What the payload writes |
+|---|---|---|
+| PS5 fPKG | `/mnt/ext1/user/app/PPSA#####/app.pkg` (`param.json`) | M.2 package rows, metadata in `/user/appmeta` |
+| PS4 fPKG | `/mnt/ext1/user/app/CUSA#####/app.pkg` (`param.sfo`) | PS4 rows (`platform=1`, `ps4*` columns, PS4 AppInfo/ConceptInfo) |
+| Folder game | folder with `sce_sys/param.json` + `eboot.bin` | folder-pattern rows + `mount.lnk` |
+| exFAT image | `*.exfat` with `sce_sys/param.json` | read directly (no mounting) + `mount.lnk` / `mount_img.lnk` |
+
+- **Safety:** backs up `app.db` + `appinfo.db` to `/data/ps5upload/dbcopy/backup-dbr-<epoch>/`, one transaction per title, `PRAGMA integrity_check`, idempotent (registered titles are skipped), optional allowlist `/data/ps5upload/ps5_db_restore_titles.txt`, run log `/data/ps5upload/dbcopy/dbr_last_run.log`.
+- **Requirements:** jailbroken PS5 on 14.42 with kstuff-ng / ElKerninoStuff; folder and exFAT-image titles additionally need ShadowMount+ (or a similar mounter) running.
+- **Verified on hardware (FW 14.42):** PS5 fPKG (`PPSA21567`), PS4 fPKG (`CUSA09665`), folder game (`PPSA16527`) and exFAT image (`PPSA04159`) - each restored from scratch and launched.
+- **Limits:** PS4 only as M.2 fPKG (no PS4 folders or PS4 `.exfat` images); no DLC, updates or `.ffpkg`; no automatic rollback (restore the DB backup manually).
+- **Docs, changelog, other releases:** <https://github.com/Maleficent-Fee-6131/ps5-db-restore> - see also [SOURCE-NOTES.md](SOURCE-NOTES.md)
+
+</details>
+
 The patches are minimal, signature-verified edits to the six `__kernel_init()` immediates; `ps5-db-restore_v0.2.1.elf` is a separate native 14.42 build (PS5 + PS4 game restore from fPKG, folder and exFAT sources, all hardware-verified, see [SOURCE-NOTES.md](SOURCE-NOTES.md)). Verify locally with `bash tools/verify.sh` (SHA-256 + `0x14420000` marker).
 
 ## 📌 Release status & downloads
