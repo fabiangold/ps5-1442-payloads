@@ -1,12 +1,12 @@
 # PS5 14.42 static survey inventory
 
 The **2026-12-29** survey classified files by binary inspection. The inventory
-records 46 patched entries and 56 upstream entries. Runtime compatibility for
+records 45 patched entries and 53 upstream entries. Runtime compatibility for
 individual files is unconfirmed unless a dated hardware-test report identifies
-the exact version and scenario. The separate native build `ps5-db-restore_v0.3.0.elf` (PS5 and PS4 game restore, shared database transaction with integrity checks) brings the catalog to 47 artifacts; see [artifact provenance](../SOURCE-NOTES.md). See [the survey notes](SURVEY.md) and
+the exact version and scenario. The separate native build `ps5-db-restore_v0.3.0.elf` (PS5 and PS4 game restore, shared database transaction with integrity checks) brings the catalog to 46 artifacts; see [artifact provenance](../SOURCE-NOTES.md). See [the survey notes](SURVEY.md) and
 [artifact provenance](../SOURCE-NOTES.md) for the recorded evidence.
 
-## Patched by this repository (46)
+## Patched by this repository (45)
 
 | Payload | Version | File | Patched SHA-256 |
 |---|---|---|---|
@@ -27,7 +27,6 @@ the exact version and scenario. The separate native build `ps5-db-restore_v0.3.0
 | OmniPad | v1.0.4-hotfix1 | `OmniPad-PS5_v1.0.4-hotfix1.elf` | `e8a94b2c50d1c4f26e555a9186477212bf261b71e5efdd717fa3dd8d06459222` |
 | orangehud | v1.2.0 | `orangehud.elf` | `3e6e4853bc0b7f545ac982e624a528ce3f4b2b8e0afd0e64c6c2390cb9e4135e` |
 | orbit-play-ps5 | v0.8.1 | `orbit-play-ps5_v0.8.1.elf` | `0e2ce81c6caa708327bbb21b4e8f0cc8cdad1760320b8218029a6ac5dcd3d458` |
-| Pegasus DL | v1.11.0 | `pegasus_dl_v1.11.0.elf` | `8228b2978a23f90e55425ce50f94a02fe00a7b9fbb1b22921481abf67c6ecd9d` |
 | pLinux5-NG | v0.1.0 | `plinux5-ng.elf` | `a4ca22f875ab5c8218229fd2c1ec2ca44789aa75dddea8e3d2ea5691dc241075` |
 | PoorDS4 | v0.3.0 | `poords4.elf` | `632c81b682d002370d4d5a29244e177434094540988a38d759f13fea2f8f6e67` |
 | ps4mount | v0.8.0 | `ps4mount_v0.8.0.elf` | `19ece4c2e7d00f90e2cee1f6a522cd74fd8db241803731ea52084ea6ea68e871` |
@@ -57,7 +56,7 @@ the exact version and scenario. The separate native build `ps5-db-restore_v0.3.0
 | YetAnotherControllerEnabler | v0.0.1 | `yetanothercontrollerenabler.elf` | `e76861118141aba00c2ffd9f33fe38bbc7f1d3ce51ffb151463a6a9fec4edb71` |
 | ytps5-sponsorblock | v1.4.0 | `ytps5.elf` | `5621026406633bba5dd32c5036b72129cc42bb15f94c7aeac5d96be9949fe36f` |
 
-## Upstream entries classified by static inspection (56)
+## Upstream entries classified by static inspection (53)
 
 | Payload | Version | File | Source |
 |---|---|---|---|
@@ -107,9 +106,6 @@ the exact version and scenario. The separate native build `ps5-db-restore_v0.3.0
 | ps5upload | v14.0.15 | `ps5upload_v14.0.15.elf` | Official Repository |
 | ps5upload | v14.0.15 | `ps5upload-14.0.15.elf` | lucaszhongsj/ps5-payloads-atlas |
 | PS5Upload | v14.0.15 | `ps5upload.elf` | PS5 14.42 Payloads |
-| RecompStore | v4.0.3 | `recompstore-installer.elf` | lucaszhongsj/ps5-payloads-atlas |
-| RecompStore | v4.0.3 | `recompstore_v4.0.3.elf` | PSPackForge Curated Payloads |
-| RecompStore | v4.0.3 | `RecompStore-Installer_v4.0.3.elf` | Lucas PS5 Payloads |
 | ViceTuner | v2.4.4 | `vicetuner_v2.4.4.elf` | lucaszhongsj/ps5-payloads-atlas |
 | ViceTuner | v2.4.4 | `ViceTuner.elf` | PS5 14.42 Payloads |
 | VIModLoader (GTA VI PC Mods) | beta-0.35 | `vimodloader.elf` | PS5 14.42 Payloads |
