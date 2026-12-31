@@ -17,8 +17,7 @@
 | 6 | **FTP server** (`ftpsrv` or `zftpd`) | Copy files to `/data/homebrew/` over FTP (port **2121**) | [ps5-payload-dev/ftpsrv](https://github.com/ps5-payload-dev/ftpsrv) · [seregonwar/zftpd](https://github.com/seregonwar/zftpd) |
 | 7 | **klogsrv** | Live system log on port **3232** (essential when something fails) | [itsPLK/ps5-payloads-mirror](https://github.com/itsPLK/ps5-payloads-mirror/releases/tag/payloads-mirror) (`klogsrv_v0.9.elf`) |
 | 8 | **nanoDNS** (optional) | DNS filter / hosts for browser-based hosts | [drakmor/nanoDNS](https://github.com/drakmor/nanoDNS) |
-| 9 | **Store / Downloader** (optional) | Apps & games directly on the console | [Orbit Store 14.42](https://github.com/fabiangold/orbit-14.xx/releases/latest) · [PS5 Library 0.7.39 (14.42)](https://github.com/deox1111/ps5-library) |
-| 10 | **This 14.42 patch archive** | 46 CRT-patched payloads + 1 separately contributed native build (47 artifacts) | [fabiangold/ps5-1442-payloads](../README.md) |
+| 9 | **This 14.42 patch archive** | 45 CRT-patched payloads + 1 separately contributed native build (46 artifacts) | [fabiangold/ps5-1442-payloads](../README.md) |
 
 ---
 
@@ -53,7 +52,6 @@ In Payload Manager under **Autoload**, set this order so everything starts autom
 4. nanoDNS (optional)
 5. ftpsrv / zftpd (optional)
 6. klogsrv (optional)
-7. Your store/downloader (Orbit Store 14.42 or PS5 Library)
 ```
 
 > Load `kstuff` **first**, then `ShadowMountPlus` — the reverse order can miss FPKG patches.
@@ -68,12 +66,12 @@ https://raw.githubusercontent.com/fabiangold/ps5-1442-payloads/main/payloads.jso
 ```
 
 - **Official Repository** provides current base payloads (many already support 14.42).
-- Our source provides **46 payloads patched for 14.42** plus 1 native build; automated publishing is currently paused (see [MAINTENANCE.md](../docs/MAINTENANCE.md)).
+- Our source provides **45 payloads patched for 14.42** plus 1 native build; automated publishing is currently paused (see [MAINTENANCE.md](../docs/MAINTENANCE.md)).
 
 ## Step 5 — Install your first apps
 
 1. Over FTP (port 2121) or the Payload Manager file manager:
-   - Copy homebrew folders to **`/data/homebrew/<TITLEID>/`** (e.g. `PPSA99177` for the Orbit Store TV app).
+   - Copy homebrew folders to **`/data/homebrew/<TITLEID>/`**.
    - FFPKG images go to `/data/homebrew/<TITLEID>.ffpkg`.
 2. ShadowMountPlus registers them automatically → the app appears in the **Games** row.
 3. Alternatively, open a source in Payload Manager → **Install** → **Launch**.
@@ -82,7 +80,7 @@ https://raw.githubusercontent.com/fabiangold/ps5-1442-payloads/main/payloads.jso
 
 Many older ELFs (SDK ≤ v0.43) crash **before `main()` with `SIGILL`** on 14.42 (`rbx = 0xffffffb2`). Symptom: the payload transfers, but no port opens and no notification appears.
 
-**Solution:** Use the [46 patched payloads](https://github.com/fabiangold/ps5-1442-payloads) or the [14.42 Orbit Store / PS5 Library patches](https://github.com/fabiangold/orbit-14.xx/releases/latest). The [full list of 102 confirmed 14.42 ELFs](CONFIRMED-14.42.md) also shows which original payloads already support 14.42.
+**Solution:** Use the [45 patched payloads](https://github.com/fabiangold/ps5-1442-payloads). The [static inventory of 98 ELFs](CONFIRMED-14.42.md) also shows which original payloads contain the 14.42 firmware marker.
 
 ## Troubleshooting for beginners
 
@@ -93,7 +91,7 @@ Many older ELFs (SDK ≤ v0.43) crash **before `main()` with `SIGILL`** on 14.42
 | `SIGILL` / `reason=0x4` / `rbx=00000000ffffffb2` in klog | Old unpatched ELF → use a patched version from this archive |
 | Port 9021 not reachable | Run ElNino again; `elfldr` must run as a daemon |
 | App does not appear on the home screen | Is ShadowMountPlus running? File in `/data/homebrew/`? Wait 15 s or press **Rescan** in its web UI |
-| Port 34177 / 2121 / 8084 "connection refused" | Load the corresponding service (store / FTP / Payload Manager); check for port conflicts |
+| Port 2121 / 8084 "connection refused" | Load the corresponding service (FTP / Payload Manager); check for port conflicts |
 | Console hangs / PS button unresponsive | Wait 1–2 min; hold PS button 5–10 s; short power press (Rest Mode); otherwise hold power ~7 s to force restart |
 
 ## Further reading

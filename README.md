@@ -3,11 +3,11 @@
 # 🎮 PS5 14.42 Payload Archive
 
 ![badge](https://img.shields.io/badge/PS5-FW%2014.42-0095ff?style=for-the-badge)
-![badge](https://img.shields.io/badge/artifacts-47-52d39a?style=for-the-badge)
+![badge](https://img.shields.io/badge/artifacts-46-52d39a?style=for-the-badge)
 ![badge](https://img.shields.io/badge/docs--checks-passing-6fe4ff?style=for-the-badge)
 ![badge](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=for-the-badge)
 
-**46 CRT-patched payloads + 1 separately contributed native build · complete 14.42 setup guides · static evidence inventory**
+**45 CRT-patched payloads + 1 separately contributed native build · complete 14.42 setup guides · static evidence inventory**
 
 ![Why old payloads crash on 14.42 and how the patch fixes it](assets/boot-flow.gif)
 
@@ -23,7 +23,7 @@
 |---|---|
 | **First time jailbreaking? Which payloads are essential?** | [First-time jailbreak: kstuff, ShadowMountPlus, elfldr & more](docs/FIRST-TIME-JAILBREAK.md) |
 | **Run ElNino / BreadJS on FW 14.42** | [ElNino step-by-step (DNS, User's Guide, logs)](docs/ELNINO-GUIDE.md) |
-| **Look up all confirmed 14.42 ELFs** | [Full inventory (102 ELFs)](docs/CONFIRMED-14.42.md) |
+| **Look up all confirmed 14.42 ELFs** | [Full inventory (98 ELFs)](docs/CONFIRMED-14.42.md) |
 | **Find out which payloads are patchable** | [Survey of all 256 ELFs from 7 sources](docs/SURVEY.md) |
 | **Transfer files via FTP / check a transfer** | [FTP transfer status](docs/FTP-TRANSFER-STATUS.md) |
 
@@ -39,9 +39,8 @@
 | 6 | **FTP server** (`ftpsrv` / `zftpd`) | Transfer files to `/data/homebrew/` (port **2121**) | [ps5-payload-dev/ftpsrv](https://github.com/ps5-payload-dev/ftpsrv) · [seregonwar/zftpd](https://github.com/seregonwar/zftpd) |
 | 7 | **klogsrv** | Live system log on port **3232** — essential for diagnosing `SIGILL`/errors | [klogsrv_v0.9.elf in the PLK mirror](https://github.com/itsPLK/ps5-payloads-mirror/releases/tag/payloads-mirror) |
 | 8 | **nanoDNS** (optional) | DNS filter for browser hosts | [drakmor/nanoDNS](https://github.com/drakmor/nanoDNS) |
-| 9 | **Store / Downloader** (optional) | Apps and games directly on the console | [Orbit Store 14.42](https://github.com/fabiangold/orbit-14.xx/releases/latest) · [PS5 Library 0.7.39 (14.42)](https://github.com/deox1111/ps5-library) |
 
-**Recommended autoload order:** `kstuff (14.xx)` → `ShadowMountPlus` → `elfldr / nexHEN` → `nanoDNS` → `ftpsrv` → `klogsrv` → Store/Downloader.  
+**Recommended autoload order:** `kstuff (14.xx)` → `ShadowMountPlus` → `elfldr / nexHEN` → `nanoDNS` → `ftpsrv` → `klogsrv`.
 For full setup steps with links, see **[docs/FIRST-TIME-JAILBREAK.md](docs/FIRST-TIME-JAILBREAK.md)** and **[docs/ELNINO-GUIDE.md](docs/ELNINO-GUIDE.md)**.
 
 ```mermaid
@@ -49,14 +48,14 @@ flowchart LR
   E["ElNino<br/>DNS 45.56.67.85<br/>elfldr :9021"] --> K["kstuff-ng 14.xx<br/>kernel patches"]
   K --> PM["Payload Manager<br/>:8084"]
   PM --> SM["ShadowMountPlus<br/>/data/homebrew · :10101"]
-  SM --> P["46 patched + 1 native<br/>14.42 payloads"]
+  SM --> P["45 patched + 1 native<br/>14.42 payloads"]
 ```
 
 ## 🔧 Why old ELFs crash with SIGILL on 14.42
 
 ```mermaid
 flowchart LR
-  A["kernel_get_fw_version()<br/>0x14420000"] --> B__kernel_init()<br/>SDK &lt;= v0.43
+  A["kernel_get_fw_version()<br/>0x14420000"] --> B["__kernel_init()<br/>SDK &lt;= v0.43"]
   B -->|"no case"| C["default: -ENOSYS<br/>rbx = 0xffffffb2"]
   C --> D["payload_terminate()<br/>ud2"]
   D --> E["💥 SIGILL (4) before main()"]
@@ -76,10 +75,10 @@ The offsets come from `ps5-payload-dev/sdk`, commit `dfcd88c5b30c6afd60a8ee771e4
 | `KERNEL_ADDRESS_BUS_DATA_DEVICES` | `+0x2098228` | `+0x20A8878` |
 | `VMSPACE_P_ROOT` / `VMSPACE_VM_PMAP` | `0x1d0` / `0x2e8` | unchanged |
 
-## 📦 All 47 artifacts
+## 📦 All 46 artifacts
 
 <details>
-<summary><b>Click to expand: all 47 payloads with direct downloads and SHA-256 hashes</b></summary>
+<summary><b>Click to expand: all 46 payloads with direct downloads and SHA-256 hashes</b></summary>
 
 | Payload | Version | File | Download | SHA-256 |
 |---|---|---|---|---|
@@ -100,7 +99,6 @@ The offsets come from `ps5-payload-dev/sdk`, commit `dfcd88c5b30c6afd60a8ee771e4
 | OmniPad | v1.0.4-hotfix1 | `OmniPad-PS5_v1.0.4-hotfix1.elf` | [Download](payloads/OmniPad-PS5_v1.0.4-hotfix1.elf) | `e8a94b2c50d1c4f2…` |
 | orangehud | v1.2.0 | `orangehud.elf` | [Download](payloads/orangehud.elf) | `3e6e4853bc0b7f54…` |
 | orbit-play-ps5 | v0.8.1 | `orbit-play-ps5_v0.8.1.elf` | [Download](payloads/orbit-play-ps5_v0.8.1.elf) | `0e2ce81c6caa7083…` |
-| Pegasus DL | v1.11.0 | `pegasus_dl_v1.11.0.elf` | [Download](payloads/pegasus_dl_v1.11.0.elf) | `8228b2978a23f90e…` |
 | pLinux5-NG | v0.1.0 | `plinux5-ng.elf` | [Download](payloads/plinux5-ng.elf) | `a4ca22f875ab5c82…` |
 | PoorDS4 | v0.3.0 | `poords4.elf` | [Download](payloads/poords4.elf) | `632c81b682d00237…` |
 | ps4mount | v0.8.0 | `ps4mount_v0.8.0.elf` | [Download](payloads/ps4mount_v0.8.0.elf) | `19ece4c2e7d00f90…` |
@@ -169,7 +167,7 @@ Automated publishing is paused. [v1.0-14.42](https://github.com/fabiangold/ps5-1
 |---|---|
 | [FIRST-TIME-JAILBREAK.md](docs/FIRST-TIME-JAILBREAK.md) | Beginner guide: essential payloads with links, autoload order, sources, first apps, troubleshooting |
 | [ELNINO-GUIDE.md](docs/ELNINO-GUIDE.md) | Running ElNino/BreadJS on 14.42 (DNS `45.56.67.85`, User's Guide, local hosting, errors) |
-| [CONFIRMED-14.42.md](docs/CONFIRMED-14.42.md) | Static inventory: 46 patched + 56 upstream-capable ELFs (2026-12-29 survey) |
+| [CONFIRMED-14.42.md](docs/CONFIRMED-14.42.md) | Static inventory: 45 patched + 53 upstream-capable ELFs (2026-12-29 survey) |
 | [SURVEY.md](docs/SURVEY.md) | Classification of 256 ELFs from 7 Payload Manager sources |
 | [FTP-TRANSFER-STATUS.md](docs/FTP-TRANSFER-STATUS.md) | Compare local and remote file sizes over FTP |
 | [SOURCE-NOTES.md](SOURCE-NOTES.md) · [CHANGELOG.md](CHANGELOG.md) · [MAINTENANCE.md](docs/MAINTENANCE.md) | Provenance, licenses, history, maintenance |
@@ -185,7 +183,7 @@ Automated publishing is paused. [v1.0-14.42](https://github.com/fabiangold/ps5-1
 | `SIGILL`, `reason=0x4`, `rbx=00000000ffffffb2` | An unpatched old ELF was launched → use a patched file from `payloads/` |
 | Port 9021 unreachable | Run ElNino again; `elfldr` must be running |
 | App does not appear in the Games row | Is `ShadowMountPlus` running? File in `/data/homebrew/`? Wait 15 s for the scan |
-| Port 34177 / 2121 / 8084 already in use | Stop the old daemon, then launch the patched payload |
+| Port 2121 / 8084 already in use | Stop the old daemon, then launch the patched payload |
 | Documentation CI reports an error | Run `python tools/check-docs.py` and `cspell` locally (see [MAINTENANCE.md](docs/MAINTENANCE.md)) |
 
 ## 🙏 Credits & license

@@ -172,16 +172,6 @@
       "receiveProtocol": 1
     },
     {
-      "name": "Pegasus DL (14.42)",
-      "filename": "pegasus_dl_v1.11.0.elf",
-      "url": "https://raw.githubusercontent.com/fabiangold/ps5-1442-payloads/main/payloads/pegasus_dl_v1.11.0.elf",
-      "description": "Patched for PS5 FW 14.42 (upstream v1.11.0): Direct package downloader for PS5 with a local web interface, catalog sources, queue management and file management.",
-      "version": "v1.11.0-14.42",
-      "category": "Stores",
-      "checksum": "8228b2978a23f90e55425ce50f94a02fe00a7b9fbb1b22921481abf67c6ecd9d",
-      "receiveProtocol": 1
-    },
-    {
       "name": "pLinux5-NG (14.42)",
       "filename": "plinux5-ng.elf",
       "url": "https://raw.githubusercontent.com/fabiangold/ps5-1442-payloads/main/payloads/plinux5-ng.elf",
