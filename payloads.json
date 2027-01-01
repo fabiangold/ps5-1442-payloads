@@ -272,6 +272,16 @@
       "receiveProtocol": 1
     },
     {
+      "name": "PS5 SaveGuard Installer (native 14.42)",
+      "filename": "saveguard_installer.elf",
+      "url": "https://raw.githubusercontent.com/fabiangold/ps5-1442-payloads/main/payloads/saveguard_installer.elf",
+      "description": "Native upstream v0.10.0 build tested on PS5 FW 14.42: installs or repairs the SaveGuard app and background agent, then starts automatic save backups to M.2 SSD or USB. Open PS5 SaveGuard from the home screen after installation. Requires kstuff, ShadowMount+ and an ELF loader.",
+      "version": "v0.10.0",
+      "category": "Files & Saves",
+      "checksum": "114b3f051e8ed5929ebd6349d48c9461ca317ee4f979728a5618dc8476d5927c",
+      "receiveProtocol": 1
+    },
+    {
       "name": "ps5-dualsense-deadzone (14.42)",
       "filename": "ps5-dualsense-deadzone.elf",
       "url": "https://raw.githubusercontent.com/fabiangold/ps5-1442-payloads/main/payloads/ps5-dualsense-deadzone.elf",

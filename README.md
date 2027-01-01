@@ -3,11 +3,11 @@
 # 🎮 PS5 14.42 Payload Archive
 
 ![badge](https://img.shields.io/badge/PS5-FW%2014.42-0095ff?style=for-the-badge)
-![badge](https://img.shields.io/badge/artifacts-46-52d39a?style=for-the-badge)
+![badge](https://img.shields.io/badge/artifacts-47-52d39a?style=for-the-badge)
 ![badge](https://img.shields.io/badge/docs--checks-passing-6fe4ff?style=for-the-badge)
 ![badge](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=for-the-badge)
 
-**45 CRT-patched payloads + 1 separately contributed native build · complete 14.42 setup guides · static evidence inventory**
+**45 CRT-patched payloads + 2 separately contributed native builds · complete 14.42 setup guides · static evidence inventory**
 
 ![Why old payloads crash on 14.42 and how the patch fixes it](assets/boot-flow.gif)
 
@@ -48,7 +48,7 @@ flowchart LR
   E["ElNino<br/>DNS 45.56.67.85<br/>elfldr :9021"] --> K["kstuff-ng 14.xx<br/>kernel patches"]
   K --> PM["Payload Manager<br/>:8084"]
   PM --> SM["ShadowMountPlus<br/>/data/homebrew · :10101"]
-  SM --> P["45 patched + 1 native<br/>14.42 payloads"]
+  SM --> P["45 patched + 2 native<br/>14.42 payloads"]
 ```
 
 ## 🔧 Why old ELFs crash with SIGILL on 14.42
@@ -75,10 +75,10 @@ The offsets come from `ps5-payload-dev/sdk`, commit `dfcd88c5b30c6afd60a8ee771e4
 | `KERNEL_ADDRESS_BUS_DATA_DEVICES` | `+0x2098228` | `+0x20A8878` |
 | `VMSPACE_P_ROOT` / `VMSPACE_VM_PMAP` | `0x1d0` / `0x2e8` | unchanged |
 
-## 📦 All 46 artifacts
+## 📦 All 47 artifacts
 
 <details>
-<summary><b>Click to expand: all 46 payloads with direct downloads and SHA-256 hashes</b></summary>
+<summary><b>Click to expand: all 47 payloads with direct downloads and SHA-256 hashes</b></summary>
 
 | Payload | Version | File | Download | SHA-256 |
 |---|---|---|---|---|
@@ -109,6 +109,7 @@ The offsets come from `ps5-payload-dev/sdk`, commit `dfcd88c5b30c6afd60a8ee771e4
 | ps5-airplay | v0.1.2 | `airplay-installer.elf` | [Download](payloads/airplay-installer.elf) | `1c459d1328257a8e…` |
 | ps5-app-dumper | v2.10 | `ps5-app-dumper_v2.10.elf` | [Download](payloads/ps5-app-dumper_v2.10.elf) | `2ec6c4e7e0ee50b3…` |
 | ps5-db-restore | v0.3.0 | `ps5-db-restore_v0.3.0.elf` | [Download](payloads/ps5-db-restore_v0.3.0.elf) | `b5bd77bf57f4dfef…` |
+| PS5 SaveGuard Installer | v0.10.0 | `saveguard_installer.elf` | [Download](payloads/saveguard_installer.elf) | `114b3f051e8ed592…` |
 | ps5-dualsense-deadzone | v0.1 | `ps5-dualsense-deadzone.elf` | [Download](payloads/ps5-dualsense-deadzone.elf) | `5def005e99a4fa59…` |
 | ps5-dualsense-overlay | v1.0.1 | `ps5-dualsense-overlay-v1.0.1.elf` | [Download](payloads/ps5-dualsense-overlay-v1.0.1.elf) | `1780afbb96aa53bd…` |
 | ps5-exporter | v0.3.2 | `ps5-exporter_v0.3.2.elf` | [Download](payloads/ps5-exporter_v0.3.2.elf) | `59945aefbbc206e7…` |
@@ -155,7 +156,21 @@ The offsets come from `ps5-payload-dev/sdk`, commit `dfcd88c5b30c6afd60a8ee771e4
 
 </details>
 
-The patches are minimal, signature-verified edits to the six `__kernel_init()` immediates; `ps5-db-restore_v0.3.0.elf` is a separate native 14.42 build (PS5 + PS4 game restore from fPKG, folder and exFAT sources, shared DB transaction with integrity checks, see [SOURCE-NOTES.md](SOURCE-NOTES.md)). Verify locally with `bash tools/verify.sh` (SHA-256 + `0x14420000` marker).
+<details>
+<summary><b>Bundled native payload: PS5 SaveGuard v0.10.0 - automatic save backups (click to expand)</b></summary>
+
+[`saveguard_installer.elf`](payloads/saveguard_installer.elf) - SHA-256 `114b3f051e8ed5929ebd6349d48c9461ca317ee4f979728a5618dc8476d5927c` - [MIT](licenses/PS5-SaveGuard-LICENSE.txt)
+
+[PS5 SaveGuard](https://github.com/Maleficent-Fee-6131/PS5-SaveGuard) automatically backs up changed PS5 saves to an M.2 SSD, USB drive or another configured destination. The unmodified upstream installer contains the app and background agent and was tested by its author on firmware 14.42; it is not a CRT patch.
+
+1. Start kstuff, an ELF loader and ShadowMount+.
+2. In Payload Manager, open the **PS5 14.42 Patched Payloads** source, find **PS5 SaveGuard Installer (native 14.42)** and choose **Install**, then **Launch**. The installer installs or repairs the app and agent, starts the agent and exits without opening the app.
+3. Open **PS5 SaveGuard** from the home screen and select a backup destination in **Settings**. The app and agent must not be confused: the installer ELF starts the background service; the home-screen app provides the interface.
+4. Optional: add the installer to Payload Manager autoload so it checks the installation and starts the agent after every restart. See the upstream [installer guide](https://github.com/Maleficent-Fee-6131/PS5-SaveGuard/blob/v0.10.0/INSTALLER.md) for its recommended service order.
+
+</details>
+
+The patches are minimal, signature-verified edits to the six `__kernel_init()` immediates. `ps5-db-restore_v0.3.0.elf` and `saveguard_installer.elf` are separate native 14.42 builds with the upstream checksums and license evidence recorded in [SOURCE-NOTES.md](SOURCE-NOTES.md). Verify locally with `bash tools/verify.sh` (SHA-256 + `0x14420000` marker).
 
 ## 📌 Release status & downloads
 

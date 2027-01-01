@@ -17,7 +17,7 @@
 | 6 | **FTP server** (`ftpsrv` or `zftpd`) | Copy files to `/data/homebrew/` over FTP (port **2121**) | [ps5-payload-dev/ftpsrv](https://github.com/ps5-payload-dev/ftpsrv) · [seregonwar/zftpd](https://github.com/seregonwar/zftpd) |
 | 7 | **klogsrv** | Live system log on port **3232** (essential when something fails) | [itsPLK/ps5-payloads-mirror](https://github.com/itsPLK/ps5-payloads-mirror/releases/tag/payloads-mirror) (`klogsrv_v0.9.elf`) |
 | 8 | **nanoDNS** (optional) | DNS filter / hosts for browser-based hosts | [drakmor/nanoDNS](https://github.com/drakmor/nanoDNS) |
-| 9 | **This 14.42 patch archive** | 45 CRT-patched payloads + 1 separately contributed native build (46 artifacts) | [fabiangold/ps5-1442-payloads](../README.md) |
+| 9 | **This 14.42 patch archive** | 45 CRT-patched payloads + 2 separately contributed native builds (47 artifacts) | [fabiangold/ps5-1442-payloads](../README.md) |
 
 ---
 
@@ -66,7 +66,7 @@ https://raw.githubusercontent.com/fabiangold/ps5-1442-payloads/main/payloads.jso
 ```
 
 - **Official Repository** provides current base payloads (many already support 14.42).
-- Our source provides **45 payloads patched for 14.42** plus 1 native build; automated publishing is currently paused (see [MAINTENANCE.md](../docs/MAINTENANCE.md)).
+- Our source provides **45 payloads patched for 14.42** plus 2 native builds; automated publishing is currently paused (see [MAINTENANCE.md](../docs/MAINTENANCE.md)).
 
 ## Step 5 — Install your first apps
 

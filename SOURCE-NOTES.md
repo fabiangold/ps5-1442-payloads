@@ -14,8 +14,9 @@ available for each filename listed in [payloads.json](payloads.json).
 - **Recorded origin** identifies the repository or host cited in the local
   record; in some cases this is a mirror.
 
-The third-party contribution `ps5-db-restore_v0.3.0.elf` is tracked as a native
-upstream build. See its row for the originating project and tagged source.
+The third-party contributions `ps5-db-restore_v0.3.0.elf` and
+`saveguard_installer.elf` are tracked as native upstream builds. See their rows
+for the originating projects and tagged sources.
 
 ## Open evidence
 
@@ -68,6 +69,7 @@ license field open when no license notice can be established.
 | `ps5-theme_v2.05.elf` | `v2.05` | Blaze414/ps5-theme | `v2.05` | [5a7b4cf9e751](https://github.com/Blaze414/ps5-theme/tree/5a7b4cf9e751adef46a408d94ff32404ee40d0fa) | [GPL-3.0](https://github.com/Blaze414/ps5-theme/blob/5a7b4cf9e751adef46a408d94ff32404ee40d0fa/LICENSE) | PSPackForge/ps5-payload-repo |
 | `PSWloader_v1.4.22.elf` | `v1.4.22` | mr-Native/PSWloader | `v1.4.22` | [09414f056185](https://github.com/mr-Native/PSWloader/tree/09414f056185402c35ef70fea621e456d2dd0867) | [PolyForm-Noncommercial-1.0.0](https://github.com/mr-Native/PSWloader/blob/09414f056185402c35ef70fea621e456d2dd0867/LICENSE) | itsPLK/ps5-payloads-mirror |
 | `reddead2.60fps_v2.0.elf` | `v2.0` | armanate/rdr2-60fps-runtime-patcher | `v2.0` | [8ed0d887e976](https://github.com/armanate/rdr2-60fps-runtime-patcher/tree/8ed0d887e9767ab0e6b7884987077aba535f08d4) | [MIT](https://github.com/armanate/rdr2-60fps-runtime-patcher/blob/8ed0d887e9767ab0e6b7884987077aba535f08d4/LICENSE) | armanate/rdr2-60fps-runtime-patcher |
+| `saveguard_installer.elf` | `v0.10.0` | Maleficent-Fee-6131/PS5-SaveGuard | `v0.10.0` | [1c37583fd9da](https://github.com/Maleficent-Fee-6131/PS5-SaveGuard/tree/1c37583fd9da617da01d0bcaa060e813c9de4bde) | [MIT](licenses/PS5-SaveGuard-LICENSE.txt) | Maleficent-Fee-6131/PS5-SaveGuard |
 | `spotless.elf` | `v0.2.0-beta` | abhi245y/spotless | `v0.2.0-beta` | [9633b6dd1aef](https://github.com/abhi245y/spotless/tree/9633b6dd1aef32d8a151a6821a514dea777cd9bd) | `GPL-3.0` | abhi245y/spotless |
 | `tailscale-1.0.0.elf` | `1.0.0` | neokuze/ps5-tailscale | `1.0.0` | [5d0ffebbc8dd](https://github.com/neokuze/ps5-tailscale/tree/5d0ffebbc8dddf4e20b4ce0e5189039f31f19333) | `GPL-3.0` | neokuze/ps5-tailscale |
 | `yetanothercontrollerenabler.elf` | `v0.0.1` | MegaCadeDev/YetAnotherControllerEnabler | `v0.0.1` | [3fd0665c045a](https://github.com/MegaCadeDev/YetAnotherControllerEnabler/tree/3fd0665c045a5631161d63150d7e8b29451222ca) | `GPL-3.0` | MegaCadeDev/YetAnotherControllerEnabler |

@@ -1,7 +1,8 @@
 # Changelog
 
 ## Unreleased
-- Removed store/downloader payloads and references. The repository now contains 45 CRT-patched payloads plus the bundled native build; the static inventory contains 53 upstream entries (98 surveyed ELFs in total).
+- Bundled the unmodified native 14.42 `saveguard_installer.elf` from [PS5 SaveGuard v0.10.0](https://github.com/Maleficent-Fee-6131/PS5-SaveGuard/releases/tag/v0.10.0), including Payload Manager catalog metadata, release SHA-256 verification, MIT license provenance and installation notes.
+- Removed store/downloader payloads and references. The static inventory contains 53 upstream entries (98 surveyed ELFs in total).
 - Fixed the Mermaid boot-flow diagram syntax.
 - Paused automated publishing and marked the current release as a historical snapshot. GitHub release immutability is enabled for future releases.
 - Clarified survey evidence, recorded source and license provenance per artifact, and revised the repository issue form and documentation checks.
